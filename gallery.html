@@ -3,12 +3,35 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Gallery | Top House B&amp;B</title>
+    <title>Gallery | Top House B&amp;B - Matatiele Heritage Sanctuary</title>
     <!-- Linked Custom CSS -->
-    <link href="css/global.css" rel="stylesheet"/>
-    <link href="css/gallery.css" rel="stylesheet"/>
+    <link href="/css/global.css" rel="stylesheet"/>
+    <link href="/css/index.css" rel="stylesheet"/>
+    <link href="/css/gallery.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        /* Specific Gallery Adjustments */
+        .gallery-pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem; align-items: center; }
+        .pagination-btn { padding: 0.625rem 1rem; border: 1px solid var(--outline-variant); background: var(--surface); color: var(--on-surface); border-radius: 0.5rem; cursor: pointer; transition: all 0.2s; font-family: inherit; font-size: 0.875rem; font-weight: 500; display: flex; align-items: center; gap: 0.25rem; }
+        .pagination-btn:hover { background: var(--surface-container-high); border-color: var(--outline); }
+        .pagination-btn.active { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+        .pagination-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        main { padding-top: 12rem !important; }
+        @media (max-width: 768px) { main { padding-top: 6.5rem !important; } }
+        
+        /* Ensure filter buttons match project style */
+        .btn-filter { background: var(--surface-container-high); color: var(--on-surface-variant); }
+        .btn-filter-active { background: var(--primary); color: var(--on-primary); }
+    </style>
 </head>
 <body>
+    <!-- TopAppBar: Standardized NavBar -->
     <header class="site-nav">
         <div class="nav-top">
             <div class="nav-logo">Top House B&amp;B</div>
@@ -23,7 +46,7 @@
                 </div>
             </div>
             <div class="nav-cta">
-                <button class="btn-nav-primary">Book Now</button>
+                <button class="btn-nav-primary" onclick="window.location.href='index.html#checkInDate'">Book Now</button>
             </div>
             <div class="mobile-toggle">
                 <span class="material-symbols-outlined">menu</span>
@@ -40,156 +63,216 @@
                     <a href="contact.html">Contact</a>
                 </nav>
                 <div class="nav-utils">
-                    <a href="#">SUPPORT</a>
-                    <span class="material-symbols-outlined">search</span>
+                    <a href="#" id="supportLink">SUPPORT</a>
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search..." />
+                        <span class="material-symbols-outlined search-icon" id="searchToggleBtn">search</span>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <main class="container" style="padding-bottom: 6rem;">
-        <!-- Hero Header -->
-        <header class="gallery-hero">
-            <h1 class="gallery-title">Moments of Serenity</h1>
-            <p class="gallery-hero-desc">
-                Step inside our heritage home. From the golden light hitting the garden rosebushes to the steam rising off a morning coffee, explore the soul of Top House.
-            </p>
-        </header>
+    <main class="gallery-container" style="max-width: 80rem; margin: 0 auto; padding-bottom: 8rem;">
+        <div class="gallery-hero" style="margin-bottom: 4rem;">
+            <h1 class="gallery-title">A Window into Our Sanctuary</h1>
+            <p class="gallery-hero-desc">Breathe in the mountain air and explore the timeless charm of our heritage manor and lush botanical gardens.</p>
+        </div>
 
         <!-- Category Filter -->
         <div class="gallery-filter">
-            <button class="btn-filter-active">All Collections</button>
-            <button class="btn-filter">Exterior</button>
-            <button class="btn-filter">Rooms</button>
-            <button class="btn-filter">Dining</button>
-            <button class="btn-filter">Surroundings</button>
+            <button class="btn-filter-active" data-filter="all">All Collections</button>
+            <button class="btn-filter" data-filter="exterior">Exterior</button>
+            <button class="btn-filter" data-filter="rooms">Rooms</button>
+            <button class="btn-filter" data-filter="dining">Dining</button>
+            <button class="btn-filter" data-filter="surroundings">Surroundings</button>
         </div>
 
         <!-- Masonry Gallery -->
-        <div class="gallery-masonry">
-            <!-- Item 1: Large Garden -->
-            <div class="gallery-item">
-                <img class="gallery-img" alt="Lush garden morning" data-alt="Sunlit heritage garden with blooming rose bushes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_2MAP4iA21pvjTfoPOwMaiE3isCkJvSL7bxerQ3g0FoIKYrmBMQRWbWbIW24s_6bmghbcUCWRoXNaHXuSd7GQC67fCmX8EAjMsyt_7dQPH3TaWV6jxl8VBK-QKAyk4wnexvWLXUYThn_FnS2mQ4bz_Wz_WeNXlupwgjw-keSq33lU85y-8ipy6-Q3LMsintodclUwopx3txZAyPkE4Cyh9WrkYWsBsLLElX3fJlE99YcxnuV-JnDq3GYeCrSAX8CHZpRdrQZKfms"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">The Morning Garden</p>
-                </div>
-            </div>
-
-            <!-- Item 2: Breakfast -->
-            <div class="gallery-item">
-                <img class="gallery-img" alt="Breakfast spread" data-alt="Gourmet breakfast spread on a rustic wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXvGZmO7vZyJUBMk5JAqKS6T6PGS93efpNXf74wsAvCV3B5jzKHFTRPzBvpLSjbxnWex4DDSoRrYTCPDLKmL3m1O4N4o_s8iaBVeibdLpWEqf5w7nf6DhfNvWuvlw8dtR9dmHfreQXE7qIgJth3DNm3PPcJ7W9dCqntOjS0zmwsUdDPEescmB_5itGbGz6LfE_oVeaqYPlqzC10Y0VBlgvQzsQhbAcOgDvemA1brP5UILUiQJ_Xys9-ttVnozwZeh5lA_fQjGHSOU"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">Locally Sourced Breakfast</p>
-                </div>
-            </div>
-
-            <!-- Item 3: Mountain View (Vertical) -->
-            <div class="gallery-item">
-                <img class="gallery-img aspect-3-4" alt="Mountain scenery" data-alt="Majestic mountain peaks under a soft golden sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCWHBggUPQZwrMiy5iKEAgr8wbt71NfI-TIle6q-TMrTUGgr8CgmUAbPV7ES8QzH_KyWubmEwVRRJRsuBkM37HabiiTaOLwtOHpx0sREku4WxF48GT2Wr-Jy2aNbVEQO-rXoyL0K37g8lGgfWowpBRTkMT69Y7dOlok6ij2tRRI4Nh3zVvZMP4VC34KPPx07GpRCM5bLreZVlqNiGh1M-p-cco4tZqhBaCQXXa-iOlPy3N2Va4UYq_JajSG4P1A7-EtdSZ0bGc2f8"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">Mountain Panoramas</p>
-                </div>
-            </div>
-
-            <!-- Item 4: Cozy Room Interior -->
-            <div class="gallery-item">
-                <img class="gallery-img" alt="Bedroom interior" data-alt="Cozy bedroom with high-end linens and antique furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJnwjx81EIXs2J0LsFKO7b9Xm7RUOR0pp4e9_FBKS-VQeGpf_TQx7wZSxNoAhGQPzzL45-g8D6LLiXSRIb3U_6Ticx9QNq6qUTfp3Ke134csr3wDam4O8vqxQ57XdMjDxLUy2FfrgonegFoZVu_WqSLkTYU9ASskjf5PpWoSj3pii9_0mHW2_CQKibHPnbYXzB26HYoqr4X1cnNf3i0qg70o-Me77a3qeRhttooicR8wO-V9BlnhvN9S_M6_JQWz42EfjkBlcZhFQ"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">The Manor Suite</p>
-                </div>
-            </div>
-
-            <!-- Item 5: Tea Detail -->
-            <div class="gallery-item">
-                <img class="gallery-img" alt="Afternoon tea" data-alt="Steam rising from a vintage teacup on a terrace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_UHADmQiYnktd8o8yZ2Z9H0-R-RlhqRlMPqk1y8ksCuFAcQQR4-XpEkb01Jnua6oTI9UpqyN5dx927xmfjFNhx1B7VX05x2LhkbwlVsceWfxtp68ZyItcvcoYWOG4mMCY_1GO_BMR2CGMYojbdm-YNVR5t200H7OBZi5w17PMaWVer1dczEnZ2nSASv4KclqqdnUIxfZdycBpN_INzVJHMN1r-Ss1BBHK0Tny6xj0YirpSWod8TX_xzXixHSqD5fqWnTEWZlvxwI"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">Afternoon Repose</p>
-                </div>
-            </div>
-
-            <!-- Item 6: Exterior Night/Dusk -->
-            <div class="gallery-item">
-                <img class="gallery-img aspect-4-5" alt="House exterior" data-alt="Exterior of a heritage house at twilight with warm glowing windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_6sCGuNxjCN88zNt_ceL9Qnil3i4QZ7txrAtLYMT_Q7ucdlZINlGtWGh4AEEWXOkZEhAbnBBunBqtObsLcJ0UsmGFuUzhPWhc6X6M8xCvAxrhv0Mg0F3U9XnaasjBf2g9gzJKjfrOxdw4QXMT9_tLBkmORkQGZ44CUBqtaoOA6-DEoBIXCa53JoIf77oOTMeryIZbdAl2-VeBe9sgBDIjMeR6wfEU8bHgShjer3cBUuZH30_GJkBOKE3Jj7jY8yiL3zYpHjX6q3I"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">Evening Warmth</p>
-                </div>
-            </div>
-
-            <!-- Item 7: Dining Area -->
-            <div class="gallery-item">
-                <img class="gallery-img" alt="Dining hall" data-alt="Elegant dining room with sunlight streaming through large windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPG7EsNAl22D3UDCndNN_SgtJfd_A0EtViC80ytC6j_e3dQf4V6A94IbUes1YI_tJK_X9io058icYeinNcOOddORZDH5q9IZc3yoiBdQNPyX6QCBCfUZA0N6GGQUW1lEp_MJ0SWpTvYvb_iRvqevENcd2cp-zIQWND9AKj1skwXppqx6oYahkPkdJxQSyoKpdl2v9ISXD9QibwtJ65bvFCBdQCQxICQlfy6iCCghD29Igd3t9bVyaHWC9DEqpAxjrlCsgSOCmF00U"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">The Dining Room</p>
-                </div>
-            </div>
-
-            <!-- Item 8: Fireplace -->
-            <div class="gallery-item">
-                <img class="gallery-img aspect-1-1" alt="Fireplace" data-alt="Warm crackling fireplace in a cozy wood-paneled lounge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn8YVjOHMsYmftGTSoBqHactzfm-4yvKAoV2VSTc-vQvzGmK4i_rgZt7U2kTizODd1j7Fddp1rYbUtVFkDYSDuDzSR_MN_Tbk82VMnTG3mpG7X86tMIQYYiq0bO8zWc-hFGEunbl3Hbpk5k2WJVxUfbgnSR3UUpqjMacCNaIRiNYXdQD25PAilSYqOFgljqYaQH7f_OwrT0MP-HHnd6fjs0hPQlk6TC8iTR2628jJMsgFqPTnkviHWipf3uXgiVlBpO4iE7VqLV7Q"/>
-                <div class="gallery-overlay">
-                    <p class="gallery-caption">The Hearth</p>
-                </div>
-            </div>
+        <div class="gallery-masonry" style="min-height: 400px;">
+            <!-- Rendered via JS -->
         </div>
 
-        <!-- Call to Action -->
+        <!-- Pagination -->
+        <div id="galleryPagination" class="gallery-pagination"></div>
+
+        <!-- CTA Recreation from User Screenshot -->
         <section class="gallery-cta">
             <div class="decor-orb-1"></div>
             <div class="decor-orb-2"></div>
-            
             <div class="cta-content">
-                <h2 class="cta-title">Come Experience It Yourself</h2>
-                <p class="cta-desc">Photos tell a story, but the fresh mountain air and warm South African hospitality are best felt in person.</p>
-                <div class="cta-actions">
-                    <button class="btn-cta-main">Check Availability</button>
-                    <button class="btn-cta-alt">View Our Rooms</button>
+                <p class="serif-italic" style="color: var(--primary); margin-bottom: 1rem;">The Legacy Continues</p>
+                <h2 class="cta-title">Capture Your Own Mountain Memories</h2>
+                <p class="cta-desc">Words and photos can only capture so much. The true essence of Top House—the scent of the roses, the crisp morning air, and our genuine heritage hospitality—is something you have to breathe in for yourself.</p>
+                
+                <div class="cta-actions" style="margin-top: 2.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem;">
+                        <button class="btn-cta-main" onclick="window.location.href='index.html#checkInDate'">
+                             <span class="material-symbols-outlined" style="margin-right: 0.5rem; font-size: 1.25rem;">event_available</span> Check Availability
+                        </button>
+                        <button class="btn-cta-alt" onclick="window.location.href='accommodation.html'">View Our Rooms</button>
+                    </div>
+                    
+                    <div style="display: flex; gap: 2rem; color: var(--on-surface-variant); font-size: 0.875rem; font-weight: 500;">
+                         <span style="display: flex; align-items: center; gap: 0.5rem;"><span class="material-symbols-outlined" style="color: var(--primary);">verified</span> Heritage Grade</span>
+                         <span style="display: flex; align-items: center; gap: 0.5rem;"><span class="material-symbols-outlined" style="color: var(--primary);">energy_savings_leaf</span> Botanical Sanctuary</span>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Standardized Shared Footer Component -->
+    <!-- Standard Modals -->
+    <div class="custom-modal-overlay" id="faqModalOverlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h2>Frequently Asked Questions</h2>
+                <button class="modal-close" id="closeFaqModal">&times;</button>
+            </div>
+            <div class="custom-modal-content">
+                <div class="faq-item">
+                    <h4>What are the check-in and check-out times?</h4>
+                    <p>Check-in is from 2:00 PM, and check-out is by 10:00 AM.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="main-footer">
         <div class="footer-content">
-            <div class="footer-col" style="grid-column: span 1">
+            <div class="footer-col">
                 <div class="footer-logo">Top House B&amp;B</div>
-                <p class="footer-desc">
-                    A heritage sanctuary in Matatiele, Eastern Cape. Providing warmth and comfort since 1998.
-                </p>
+                <p class="footer-desc">A heritage sanctuary in Matatiele, Eastern Cape since 1998.</p>
             </div>
-            
             <div class="footer-col">
                 <h4>Explore</h4>
                 <ul>
-                    <li><a href="#">Our Story</a></li>
-                    <li><a href="#">Rooms &amp; Suites</a></li>
-                    <li><a href="#">Local Attractions</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="accommodation.html">Rooms</a></li>
                 </ul>
             </div>
-            
             <div class="footer-col">
                 <h4>Support</h4>
                 <ul>
                     <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
                 </ul>
             </div>
-            
             <div class="footer-col">
                 <h4>Stay Connected</h4>
-                <div class="footer-subscribe">
-                    <p>Receive heritage offers and garden stories.</p>
-                    <div class="subscribe-form">
-                        <input type="email" placeholder="Email address" />
-                        <button class="btn-primary">Join</button>
-                    </div>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Email address" id="newsletterEmail" />
+                    <button class="btn-primary" id="newsletterBtn">Join</button>
                 </div>
             </div>
         </div>
-        
-        <div class="footer-bottom">
-            © 1998-2024 Top House B&amp;B. A Heritage Sanctuary in Matatiele.
-        </div>
+        <div class="footer-bottom">© 1998-2024 Top House B&amp;B.</div>
     </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Standard UI Components ---
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            const searchToggleBtn = document.getElementById('searchToggleBtn');
+            const searchContainer = document.querySelector('.search-container');
+            if(searchToggleBtn && searchContainer) {
+                searchToggleBtn.addEventListener('click', () => {
+                    searchContainer.classList.toggle('active');
+                });
+            }
+
+            const supportLink = document.getElementById('supportLink');
+            const faqModalOverlay = document.getElementById('faqModalOverlay');
+            if(supportLink && faqModalOverlay) {
+                supportLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    faqModalOverlay.classList.add('active');
+                });
+            }
+            const closeFaqModal = document.getElementById('closeFaqModal');
+            if(closeFaqModal) closeFaqModal.addEventListener('click', () => faqModalOverlay.classList.remove('active'));
+
+            // --- Gallery Logic ---
+            const ITEMS_PER_PAGE = 6;
+            let currentPage = 1;
+            let activeCategory = 'all';
+            let galleryData = [];
+
+            try {
+                const dataElem = document.getElementById('gallery-data');
+                if(dataElem) galleryData = JSON.parse(dataElem.textContent);
+            } catch(e) { console.error(e); }
+
+            const masonry = document.querySelector('.gallery-masonry');
+            const pagination = document.getElementById('galleryPagination');
+            const filterBtns = document.querySelectorAll('.gallery-filter button');
+
+            function renderGallery() {
+                if(!masonry) return;
+                const filtered = activeCategory === 'all' 
+                    ? galleryData 
+                    : galleryData.filter(img => img.category.toLowerCase() === activeCategory.toLowerCase());
+
+                const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+                const start = (currentPage - 1) * ITEMS_PER_PAGE;
+                const pageItems = filtered.slice(start, start + ITEMS_PER_PAGE);
+
+                masonry.innerHTML = pageItems.map(img => `
+                    <div class="gallery-item" style="animation: fadeInUp 0.5s ease backwards;">
+                        <img class="gallery-img ${img.aspect || ''}" src="${img.src}" alt="${img.alt}" loading="lazy"/>
+                        <div class="gallery-overlay">
+                            <p class="gallery-caption">${img.caption}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                renderPagination(totalPages);
+            }
+
+            function renderPagination(totalPages) {
+                if(!pagination || totalPages <= 1) { if(pagination) pagination.innerHTML = ''; return; }
+                let html = `<button class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})"><span class="material-symbols-outlined">chevron_left</span></button>`;
+                for(let i = 1; i <= totalPages; i++) {
+                    html += `<button class="pagination-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+                }
+                html += `<button class="pagination-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})"><span class="material-symbols-outlined">chevron_right</span></button>`;
+                pagination.innerHTML = html;
+            }
+
+            window.changePage = (p) => { currentPage = p; renderGallery(); window.scrollTo({top: 0, behavior: 'smooth'}); };
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.className = 'btn-filter');
+                    btn.className = 'btn-filter-active';
+                    activeCategory = btn.dataset.filter;
+                    currentPage = 1;
+                    renderGallery();
+                });
+            });
+
+            if(galleryData.length > 0) renderGallery();
+        });
+    </script>
+
+    <script id="gallery-data" type="application/json">
+    [
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuA_2MAP4iA21pvjTfoPOwMaiE3isCkJvSL7bxerQ3g0FoIKYrmBMQRWbWbIW24s_6bmghbcUCWRoXNaHXuSd7GQC67fCmX8EAjMsyt_7dQPH3TaWV6jxl8VBK-QKAyk4wnexvWLXUYThn_FnS2mQ4bz_Wz_WeNXlupwgjw-keSq33lU85y-8ipy6-Q3LMsintodclUwopx3txZAyPkE4Cyh9WrkYWsBsLLElX3fJlE99YcxnuV-JnDq3GYeCrSAX8CHZpRdrQZKfms","alt":"Lush garden morning","dataAlt":"Sunlit heritage garden with blooming rose bushes","caption":"The Morning Garden","category":"Exterior"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuBXvGZmO7vZyJUBMk5JAqKS6T6PGS93efpNXf74wsAvCV3B5jzKHFTRPzBvpLSjbxnWex4DDSoRrYTCPDLKmL3m1O4N4o_s8iaBVeibdLpWEqf5w7nf6DhfNvWuvlw8dtR9dmHfreQXE7qIgJth3DNm3PPcJ7W9dCqntOjS0zmwsUdDPEescmB_5itGbGz6LfE_oVeaqYPlqzC10Y0VBlgvQzsQhbAcOgDvemA1brP5UILUiQJ_Xys9-ttVnozwZeh5lA_fQjGHSOU","alt":"Breakfast spread","dataAlt":"Gourmet breakfast spread on a rustic wooden table","caption":"Locally Sourced Breakfast","category":"Dining"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuCCWHBggUPQZwrMiy5iKEAgr8wbt71NfI-TIle6q-TMrTUGgr8CgmUAbPV7ES8QzH_KyWubmEwVRRJRsuBkM37HabiiTaOLwtOHpx0sREku4WxF48GT2Wr-Jy2aNbVEQO-rXoyL0K37g8lGgfWowpBRTkMT69Y7dOlok6ij2tRRI4Nh3zVvZMP4VC34KPPx07GpRCM5bLreZVlqNiGh1M-p-cco4tZqhBaCQXXa-iOlPy3N2Va4UYq_JajSG4P1A7-EtdSZ0bGc2f8","alt":"Mountain scenery","dataAlt":"Majestic mountain peaks under a soft golden sky","caption":"Mountain Panoramas","category":"Surroundings","aspect":"aspect-3-4"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuCJnwjx81EIXs2J0LsFKO7b9Xm7RUOR0pp4e9_FBKS-VQeGpf_TQx7wZSxNoAhGQPzzL45-g8D6LLiXSRIb3U_6Ticx9QNq6qUTfp3Ke134csr3wDam4O8vqxQ57XdMjDxLUy2FfrgonegFoZVu_WqSLkTYU9ASskjf5PpWoSj3pii9_0mHW2_CQKibHPnbYXzB26HYoqr4X1cnNf3i0qg70o-Me77a3qeRhttooicR8wO-V9BlnhvN9S_M6_JQWz42EfjkBlcZhFQ","alt":"Bedroom interior","dataAlt":"Cozy bedroom with high-end linens and antique furniture","caption":"The Manor Suite","category":"Rooms"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuD_UHADmQiYnktd8o8yZ2Z9H0-R-RlhqRlMPqk1y8ksCuFAcQQR4-XpEkb01Jnua6oTI9UpqyN5dx927xmfjFNhx1B7VX05x2LhkbwlVsceWfxtp68ZyItcvcoYWOG4mMCY_1GO_BMR2CGMYojbdm-YNVR5t200H7OBZi5w17PMaWVer1dczEnZ2nSASv4KclqqdnUIxfZdycBpN_INzVJHMN1r-Ss1BBHK0Tny6xj0YirpSWod8TX_xzXixHSqD5fqWnTEWZlvxwI","alt":"Afternoon tea","dataAlt":"Steam rising from a vintage teacup on a terrace","caption":"Afternoon Repose","category":"Dining"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuA_6sCGuNxjCN88zNt_ceL9Qnil3i4QZ7txrAtLYMT_Q7ucdlZINlGtWGh4AEEWXOkZEhAbnBBunBqtObsLcJ0UsmGFuUzhPWhc6X6M8xCvAxrhv0Mg0F3U9XnaasjBf2g9gzJKjfrOxdw4QXMT9_tLBkmORkQGZ44CUBqtaoOA6-DEoBIXCa53JoIf77oOTMeryIZbdAl2-VeBe9sgBDIjMeR6wfEU8bHgShjer3cBUuZH30_GJkBOKE3Jj7jY8yiL3zYpHjX6q3I","alt":"House exterior","dataAlt":"Exterior of a heritage house at twilight with warm glowing windows","caption":"Evening Warmth","category":"Exterior","aspect":"aspect-4-5"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuBPG7EsNAl22D3UDCndNN_SgtJfd_A0EtViC80ytC6j_e3dQf4V6A94IbUes1YI_tJK_X9io058icYeinNcOOddORZDH5q9IZc3yoiBdQNPyX6QCBCfUZA0N6GGQUW1lEp_MJ0SWpTvYvb_iRvqevENcd2cp-zIQWND9AKj1skwXppqx6oYahkPkdJxQSyoKpdl2v9ISXD9QibwtJ65bvFCBdQCQxICQlfy6iCCghD29Igd3t9bVyaHWC9DEqpAxjrlCsgSOCmF00U","alt":"Dining hall","dataAlt":"Elegant dining room with sunlight streaming through large windows","caption":"The Dining Room","category":"Dining"},
+        {"src":"https://lh3.googleusercontent.com/aida-public/AB6AXuCn8YVjOHMsYmftGTSoBqHactzfm-4yvKAoV2VSTc-vQvzGmK4i_rgZt7U2kTizODd1j7Fddp1rYbUtVFkDYSDuDzSR_MN_Tbk82VMnTG3mpG7X86tMIQYYiq0bO8zWc-hFGEunbl3Hbpk5k2WJVUfbgnSR3UUpqjMacCNaIRiNYXdQD25PAilSYqOFgljqYaQH7f_OwrT0MP-HHnd6fjs0hPQlk6TC8iTR2628jJMsgFqPTnkviHWipf3uXgiVlBpO4iE7VqLV7Q","alt":"Fireplace","dataAlt":"Warm crackling fireplace in a cozy wood-paneled lounge","caption":"The Hearth","category":"Rooms","aspect":"aspect-1-1"}
+    ]
+    </script>
 </body>
 </html>

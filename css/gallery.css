@@ -17,7 +17,20 @@
 @media (min-width: 768px) { .gallery-masonry { column-count: 2; } }
 @media (min-width: 1024px) { .gallery-masonry { column-count: 3; } }
 
-.gallery-item { break-inside: avoid; margin-bottom: 1.5rem; position: relative; overflow: hidden; border-radius: 0.75rem; background-color: var(--surface-container-low); }
+.gallery-item { 
+  break-inside: avoid; 
+  margin-bottom: 1.5rem; 
+  position: relative; 
+  overflow: hidden; 
+  border-radius: 0.75rem; 
+  background-color: var(--surface-container-low);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.gallery-item.hidden { 
+  display: none; 
+  opacity: 0;
+  transform: scale(0.9);
+}
 .gallery-img { width: 100%; display: block; object-fit: cover; transition: transform 0.7s; }
 .gallery-item:hover .gallery-img { transform: scale(1.05); }
 
@@ -47,3 +60,49 @@
 /* Decorative Orbs */
 .decor-orb-1 { position: absolute; width: 16rem; height: 16rem; background-color: rgba(149, 247, 186, 0.2); border-radius: 50%; filter: blur(3rem); top: -6rem; right: -6rem; z-index: 0; pointer-events: none; }
 .decor-orb-2 { position: absolute; width: 16rem; height: 16rem; background-color: rgba(255, 220, 195, 0.2); border-radius: 50%; filter: blur(3rem); bottom: -6rem; left: -6rem; z-index: 0; pointer-events: none; }
+
+/* Pagination Styling */
+.gallery-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+.pagination-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--secondary-container);
+    color: var(--on-secondary-container);
+}
+
+.pagination-btn.active {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-arrow {
+    padding: 0 1rem;
+    width: auto;
+    border-radius: 2rem;
+}

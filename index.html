@@ -24,7 +24,7 @@
                 </div>
             </div>
             <div class="nav-cta">
-                <button class="btn-nav-primary">Book Now</button>
+                <button class="btn-nav-primary" onclick="document.querySelector('.booking-bar-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('checkInDate').focus(), 500);">Book Now</button>
             </div>
             <div class="mobile-toggle">
                 <span class="material-symbols-outlined">menu</span>
@@ -41,8 +41,11 @@
                     <a href="contact.html">Contact</a>
                 </nav>
                 <div class="nav-utils">
-                    <a href="#">SUPPORT</a>
-                    <span class="material-symbols-outlined">search</span>
+                    <a href="#" id="supportLink">SUPPORT</a>
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search..." />
+                        <span class="material-symbols-outlined search-icon" id="searchToggleBtn">search</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -58,28 +61,30 @@
             
             <div class="hero-content">
                 <div class="established-badge">
-                    <span class="material-symbols-outlined" style="color:var(--tertiary-fixed-dim); font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="color:#d4af37; font-variation-settings: 'FILL' 1;">workspace_premium</span>
                     <span>ESTABLISHED 1998</span>
                 </div>
                 
                 <h1 class="hero-title">
-                    Experience the Heart of <span class="serif-italic">Matatiele.</span>
+                    Your Heritage Sanctuary in the Heart of <span class="serif-italic">Matatiele.</span>
                 </h1>
                 
                 <p class="hero-desc">
-                    A heritage sanctuary where time slows down. Immerse yourself in the tactile warmth of our garden pavilion and mountain vistas.
+                    Celebrating 25 years of warmth, comfort, and breathtaking mountain vistas.
                 </p>
                 
                 <div class="hero-actions">
-                    <button class="btn-large btn-primary-large">Discover Your Sanctuary</button>
-                    <button class="btn-large btn-outline-large">View Our History</button>
+                    <button class="btn-large btn-primary-large" id="heroQuickBookingBtn">Quick Booking</button>
+                    <button class="btn-large btn-outline-large" id="heroExploreAmenitiesBtn">Explore Amenities</button>
                 </div>
             </div>
 
             <!-- Floating Ratings Badge -->
             <div class="ratings-float">
+                <div class="google-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" width="22" height="22">
+                </div>
                 <div class="rating-info">
-                    <span class="rating-subtitle">Guest Rating</span>
                     <div class="rating-score">
                         4.9
                         <div class="rating-stars">
@@ -92,56 +97,122 @@
                     </div>
                 </div>
                 <div class="divider"></div>
-                <div style="display: flex; align-items: center; gap: 0.5rem">
-                    <span class="material-symbols-outlined verified-icon">verified</span>
-                    <span class="verified-text">Verified Reviews</span>
+                <div class="verified-reviews">
+                    <span class="verified-text"><strong>128</strong> Verified Reviews</span>
                 </div>
             </div>
         </section>
 
         <!-- Floating Booking Bar -->
         <div class="booking-bar-wrapper">
+            <div id="bookingNotif" class="booking-notif">
+                <span class="material-symbols-outlined">error</span>
+                <span class="notif-text">Please select clinical dates</span>
+            </div>
+            
             <div class="booking-bar">
                 <div class="booking-field">
                     <label class="booking-label">Check In</label>
                     <div class="booking-input">
                         <span class="material-symbols-outlined booking-icon">calendar_month</span>
-                        <span class="booking-text">Select Date</span>
+                        <input type="date" id="checkInDate" min="">
                     </div>
                 </div>
                 <div class="booking-field">
                     <label class="booking-label">Check Out</label>
                     <div class="booking-input">
                         <span class="material-symbols-outlined booking-icon">calendar_month</span>
-                        <span class="booking-text">Select Date</span>
+                        <input type="date" id="checkOutDate" min="">
                     </div>
                 </div>
                 <div class="booking-field">
                     <label class="booking-label">Guests</label>
-                    <div class="booking-input">
+                    <div class="booking-input" id="guestInputToggle">
                         <span class="material-symbols-outlined booking-icon">person</span>
-                        <span class="booking-text">2 Adults</span>
+                        <span class="booking-text" id="guestCountText">2 Adults</span>
+                    </div>
+                    
+                    <!-- Guest Selector Popover -->
+                    <div class="guest-select-popover" id="guestPopover">
+                        <div class="guest-row">
+                            <div class="guest-info">
+                                <h5>Adults</h5>
+                                <p>Ages 13+</p>
+                            </div>
+                            <div class="guest-ctrl">
+                                <button class="btn-guest-circle" data-type="adults" data-action="minus" disabled aria-label="Decrease adults">−</button>
+                                <span class="guest-count" id="countAdults">2</span>
+                                <button class="btn-guest-circle" data-type="adults" data-action="plus" aria-label="Increase adults">+</button>
+                            </div>
+                        </div>
+                        <div class="guest-row">
+                            <div class="guest-info">
+                                <h5>Children</h5>
+                                <p>Ages 2-12</p>
+                            </div>
+                            <div class="guest-ctrl">
+                                <button class="btn-guest-circle" data-type="children" data-action="minus" disabled aria-label="Decrease children">−</button>
+                                <span class="guest-count" id="countChildren">0</span>
+                                <button class="btn-guest-circle" data-type="children" data-action="plus" aria-label="Increase children">+</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="booking-btn-wrap">
-                    <button class="booking-btn">Check Availability</button>
+                    <button class="booking-btn" id="checkAvailabilityBtn">Check Availability</button>
                 </div>
             </div>
         </div>
 
         <!-- Heritage Section -->
         <section class="heritage-section">
-            <div class="container heritage-content">
-                <div class="heritage-circle">
-                    <div class="heritage-circle-inner">
-                        <span class="heritage-number">25</span>
-                        <span class="heritage-label">Years</span>
+            <div class="heritage-container">
+                <div class="heritage-milestone-new">
+                    <div class="milestone-heading-container">
+                        <span class="milestone-sub">Established 1998</span>
+                        <h3 class="milestone-main-heading">Celebrating <span class="highlight"><span>25 Years</span></span></h3>
+                        <p class="milestone-description">A quarter-century of timeless moments, compassionate care, and enduring hospitality in the heart of Matatiele.</p>
                     </div>
                 </div>
-                <h2 class="heritage-title">A Quarter Century of <span class="serif-italic">Compassionate Care</span></h2>
-                <p class="heritage-desc">
-                    In Matatiele, we don't just host guests; we care for souls. Every corner of Top House reflects our commitment to the 'Caregiver' archetype—warm, attentive, and deeply rooted in family tradition.
-                </p>
+                
+                <div class="heritage-editorial-grid">
+                    <div class="heritage-text">
+                        <div class="heritage-chips">
+                            <span class="chip-item">
+                                <span class="material-symbols-outlined">history_edu</span>
+                                EST. 1998
+                            </span>
+                            <span class="chip-item">
+                                <span class="material-symbols-outlined">family_history</span>
+                                FAMILY OWNED
+                            </span>
+                            <span class="chip-item">
+                                <span class="material-symbols-outlined">landscape</span>
+                                MOUNTAIN SANCTUARY
+                            </span>
+                        </div>
+                        
+                        <h2 class="heritage-title">
+                            A Quarter Century of <span class="serif-italic">Compassionate Care</span>
+                        </h2>
+                        
+                        <p class="heritage-desc">
+                            In Matatiele, we don't just host guests; we care for souls. Every corner of Top House reflects our commitment to the 'Caregiver' archetype—warm, attentive, and deeply rooted in family tradition.
+                        </p>
+                        
+                        <div class="heritage-quote-box">
+                            <span class="material-symbols-outlined quote-icon">format_quote</span>
+                            <p class="heritage-quote">"The mountains call, but the warmth of the hearth brings you home."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="heritage-visual">
+                        <div class="heritage-image-frame">
+                            <img alt="Archival style photo of the manor gardens" src="heritage_manor_archival_1773987827435.png"/>
+                            <div class="image-scrim"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -153,9 +224,9 @@
                         <span class="guestbook-subtitle">Our Shared Moments</span>
                         <h3 class="guestbook-title">The Guest Book</h3>
                     </div>
-                    <a href="#" class="guestbook-link">
-                        Read all reviews <span class="material-symbols-outlined">north_east</span>
-                    </a>
+                    <button class="btn-outline-large" id="leaveReviewBtn" style="cursor: pointer; background: transparent; border: 1px solid var(--outline); color: var(--on-surface); padding: 0.5rem 1rem; border-radius: 4px;">
+                        Leave a review <span class="material-symbols-outlined">rate_review</span>
+                    </button>
                 </div>
 
                 <div class="guestbook-grid">
@@ -231,7 +302,7 @@
                                 <p class="room-price">R1,850 <span>/night</span></p>
                             </div>
                         </div>
-                        <button class="room-btn">Check Availability</button>
+                        <button class="room-btn btn-room-book" data-room="Room">Check Availability</button>
                     </div>
 
                     <!-- Garden Terrace -->
@@ -248,36 +319,40 @@
                                 <p class="room-price">R1,450 <span>/night</span></p>
                             </div>
                         </div>
-                        <button class="room-btn">Check Availability</button>
+                        <button class="room-btn btn-room-book" data-room="Room">Check Availability</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- CTA Section -->
-        <section class="cta-section">
-            <div class="cta-bg-icon">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">spa</span>
+        <!-- Redesigned CTA Section -->
+        <section class="cta-section-modern">
+            <div class="cta-background">
+                <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?q=80&w=2000&auto=format&fit=crop" alt="Stunning mountain view">
+                <div class="cta-overlay"></div>
             </div>
             
-            <div class="cta-content">
-                <h2 class="cta-title">Ready for your own mountain escape?</h2>
-                <p class="cta-desc">
-                    Join the thousands of happy guests who have found their sanctuary with us over the last 25 years. We're waiting to welcome you home.
-                </p>
-                <div class="cta-buttons">
-                    <button class="btn-cta-primary">Secure My Room Now</button>
-                    <button class="btn-cta-outline">View Rates</button>
-                </div>
-                
-                <div class="cta-trust">
-                    <div class="trust-item">
-                        <span class="material-symbols-outlined trust-icon">verified</span>
-                        <span class="trust-text">Best Price Guaranteed</span>
+            <div class="cta-content-glass">
+                <div class="cta-glass-inner">
+                    <span class="cta-eyebrow">Your Sanctuary Awaits</span>
+                    <h2 class="cta-title">Ready for your own mountain escape?</h2>
+                    <p class="cta-desc">
+                        Join the thousands of happy guests who have found their sanctuary with us over the last 25 years. We're waiting to welcome you home.
+                    </p>
+                    <div class="cta-buttons">
+                        <button class="btn-cta-glass-primary" id="openCtaModalBtn">Secure My Room Now</button>
+                        <button class="btn-cta-glass-outline" onclick="window.location.href='accommodation.html';">Explore the Rooms</button>
                     </div>
-                    <div class="trust-item">
-                        <span class="material-symbols-outlined trust-icon">history</span>
-                        <span class="trust-text">25 Years of Trust</span>
+                    
+                    <div class="cta-trust">
+                        <div class="trust-item">
+                            <span class="material-symbols-outlined trust-icon">verified</span>
+                            <span class="trust-text">Best Price Guaranteed</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="material-symbols-outlined trust-icon">history_edu</span>
+                            <span class="trust-text">25 Years of Heritage</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -297,9 +372,9 @@
             <div class="footer-col">
                 <h4>Explore</h4>
                 <ul>
-                    <li><a href="#">Our Story</a></li>
-                    <li><a href="#">Rooms &amp; Suites</a></li>
-                    <li><a href="#">Local Attractions</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="accommodation.html">Rooms &amp; Suites</a></li>
+                    <li><a href="attractions.html">Local Attractions</a></li>
                 </ul>
             </div>
             
@@ -307,7 +382,7 @@
                 <h4>Support</h4>
                 <ul>
                     <li><a href="contact.html">Contact Us</a></li>
-                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
                 </ul>
             </div>
             
@@ -316,8 +391,8 @@
                 <div class="footer-subscribe">
                     <p>Receive heritage offers and garden stories.</p>
                     <div class="subscribe-form">
-                        <input type="email" placeholder="Email address" />
-                        <button class="btn-primary">Join</button>
+                        <input type="email" placeholder="Email address" id="newsletterEmail" />
+                        <button class="btn-primary" id="newsletterBtn">Join</button>
                     </div>
                 </div>
             </div>
@@ -327,5 +402,568 @@
             © 1998-2024 Top House B&amp;B. A Heritage Sanctuary in Matatiele.
         </div>
     </footer>
+
+    <!-- FAQ Modal -->
+    <div class="custom-modal-overlay" id="faqModalOverlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h2>Frequently Asked Questions</h2>
+                <button class="modal-close" id="closeFaqModal">&times;</button>
+            </div>
+            <div class="custom-modal-content">
+                <div class="faq-item">
+                    <h4>What are the check-in and check-out times?</h4>
+                    <p>Check-in is from 2:00 PM, and check-out is by 10:00 AM.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer breakfast?</h4>
+                    <p>Yes, a complimentary daily breakfast is provided for all our guests in the pavilion.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is there parking available?</h4>
+                    <p>Yes, we offer free secure parking on the premises.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="custom-modal-overlay" id="reviewModalOverlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h2>Leave a Review</h2>
+                <button class="modal-close" id="closeReviewModal">&times;</button>
+            </div>
+            <div class="custom-modal-content" id="reviewModalBody">
+                <p>How would you rate your stay with us?</p>
+                <div class="star-rating" id="reviewStars">
+                    <span class="material-symbols-outlined" data-val="1">star</span>
+                    <span class="material-symbols-outlined" data-val="2">star</span>
+                    <span class="material-symbols-outlined" data-val="3">star</span>
+                    <span class="material-symbols-outlined" data-val="4">star</span>
+                    <span class="material-symbols-outlined" data-val="5">star</span>
+                </div>
+                <div id="lowRatingFeedback" style="display: none; margin-top: 1rem;">
+                    <p>We're sorry to hear that. What could we do to improve our services?</p>
+                    <textarea id="feedbackText" rows="4" style="width: 100%; border: 1px solid var(--outline); border-radius: 4px; padding: 0.5rem; background: var(--surface); color: var(--on-surface); font-family: inherit;"></textarea>
+                    <button class="btn-primary" id="submitFeedbackBtn" style="margin-top: 1rem;">Submit Feedback</button>
+                    <p id="feedbackSuccess" style="display: none; color: var(--primary); margin-top: 0.5rem;">Thank you! Your feedback helps us grow.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Amenities Modal -->
+    <div class="custom-modal-overlay" id="heroAmenitiesModalOverlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h2>Our Heritage Amenities</h2>
+                <button class="modal-close" id="closeHeroAmenitiesModal">&times;</button>
+            </div>
+            <div class="custom-modal-content">
+                <div class="amenities-modal-grid">
+                    <div class="amenity-item">
+                        <span class="material-symbols-outlined">wifi</span>
+                        <div>
+                            <h4>Fiber Internet</h4>
+                            <p>High-speed connectivity across the property.</p>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <span class="material-symbols-outlined">skillet</span>
+                        <div>
+                            <h4>Braai Facilities</h4>
+                            <p>Authentic outdoor cooking areas.</p>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <span class="material-symbols-outlined">restaurant</span>
+                        <div>
+                            <h4>Full Breakfast</h4>
+                            <p>Hearty meals in our mountain pavilion.</p>
+                        </div>
+                    </div>
+                    <div class="amenity-item">
+                        <span class="material-symbols-outlined">verified_user</span>
+                        <div>
+                            <h4>Secure Parking</h4>
+                            <p>Peace of mind for all our guests.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top: 2rem;" onclick="document.getElementById('closeHeroAmenitiesModal').click(); document.getElementById('heroQuickBookingBtn').click();">Book Your Stay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Booking Modal -->
+    <div class="custom-modal-overlay" id="ctaBookingModalOverlay">
+        <div class="custom-modal">
+            <div class="custom-modal-header">
+                <h2>Plan Your Escape</h2>
+                <button class="modal-close" id="closeCtaBookingModal">&times;</button>
+            </div>
+            <div class="custom-modal-content">
+                <div class="cta-booking-form">
+                    <div class="form-group">
+                        <label>Check In</label>
+                        <input type="date" id="ctaCheckInDate" class="cta-form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Check Out</label>
+                        <input type="date" id="ctaCheckOutDate" class="cta-form-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Adults</label>
+                        <select id="ctaAdults" class="cta-form-input">
+                            <option value="1">1 Adult</option>
+                            <option value="2" selected>2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4 Adults</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Children (2-12)</label>
+                        <select id="ctaChildren" class="cta-form-input">
+                            <option value="0" selected>0 Children</option>
+                            <option value="1">1 Child</option>
+                            <option value="2">2 Children</option>
+                            <option value="3">3 Children</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="ctaSubmitBookingBtn" style="width: 100%; margin-top: 1rem; padding: 1rem; font-size: 1.1rem; border-radius: 0.5rem;">Continue to Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileToggle = document.querySelector('.mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                    const icon = mobileToggle.querySelector('span');
+                    icon.textContent = navLinks.classList.contains('active') ? 'close' : 'menu';
+                });
+            }
+
+            // Booking Bar Logic
+            const checkInInput = document.getElementById('checkInDate');
+            const checkOutInput = document.getElementById('checkOutDate');
+            const guestInputToggle = document.getElementById('guestInputToggle');
+            const guestPopover = document.getElementById('guestPopover');
+            const guestCountText = document.getElementById('guestCountText');
+            const checkAvailabilityBtn = document.getElementById('checkAvailabilityBtn');
+            const bookingNotif = document.getElementById('bookingNotif');
+
+            // Helper for notifications
+            const showNotif = (msg) => {
+                bookingNotif.querySelector('.notif-text').textContent = msg;
+                bookingNotif.classList.add('active');
+                setTimeout(() => bookingNotif.classList.remove('active'), 3000);
+            };
+
+            // Smart Date Logic
+            const getSmartDates = () => {
+                const now = new Date();
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                
+                const formatYMD = (date) => {
+                    const y = date.getFullYear();
+                    const m = String(date.getMonth() + 1).padStart(2, '0');
+                    const d = String(date.getDate()).padStart(2, '0');
+                    return `${y}-${m}-${d}`;
+                };
+
+                const dayOfWeek = today.getDay();
+                let daysToFriday = 5 - dayOfWeek;
+                let checkInDate = new Date(today);
+                
+                // If today is Sunday (0) through Thursday (4), suggest upcoming Friday
+                if (dayOfWeek >= 0 && dayOfWeek < 5) {
+                    daysToFriday = daysToFriday < 0 ? daysToFriday + 7 : daysToFriday;
+                    checkInDate.setDate(today.getDate() + daysToFriday);
+                } 
+                // If Friday or Saturday, defaults to today
+                
+                let checkOutDate = new Date(checkInDate);
+                checkOutDate.setDate(checkInDate.getDate() + 2); // Default to a 2-night stay
+                
+                return {
+                    todayStr: formatYMD(today),
+                    checkInStr: formatYMD(checkInDate),
+                    checkOutStr: formatYMD(checkOutDate)
+                };
+            };
+
+            const smartDates = getSmartDates();
+            
+            // Set constraints and default values
+            checkInInput.min = smartDates.todayStr;
+            checkOutInput.min = smartDates.todayStr;
+            checkInInput.value = smartDates.checkInStr;
+            checkOutInput.value = smartDates.checkOutStr;
+
+            // Strict Validation & Interactivity Logic
+            checkInInput.addEventListener('change', (e) => {
+                const newCheckIn = e.target.value;
+                checkOutInput.min = newCheckIn;
+                
+                const checkInDate = new Date(newCheckIn);
+                const checkOutDate = new Date(checkOutInput.value);
+                
+                // Ensure checkout is strictly after checkin
+                if(!checkOutInput.value || checkOutDate <= checkInDate) {
+                    const nextDay = new Date(checkInDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    const y = nextDay.getFullYear();
+                    const m = String(nextDay.getMonth() + 1).padStart(2, '0');
+                    const d = String(nextDay.getDate()).padStart(2, '0');
+                    checkOutInput.value = `${y}-${m}-${d}`;
+                    showNotif('Check-out automatically adjusted');
+                }
+            });
+
+            checkOutInput.addEventListener('change', (e) => {
+                const checkInDate = new Date(checkInInput.value);
+                const checkOutDate = new Date(e.target.value);
+                
+                if (checkInInput.value && checkOutDate <= checkInDate) {
+                    showNotif('Check-out must be after check-in');
+                    const nextDay = new Date(checkInDate);
+                    nextDay.setDate(nextDay.getDate() + 1);
+                    const y = nextDay.getFullYear();
+                    const m = String(nextDay.getMonth() + 1).padStart(2, '0');
+                    const d = String(nextDay.getDate()).padStart(2, '0');
+                    checkOutInput.value = `${y}-${m}-${d}`;
+                }
+            });
+
+            // Guest Selector Logic
+            let counts = { adults: 2, children: 0 };
+            
+            guestInputToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                guestPopover.classList.toggle('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!guestPopover.contains(e.target) && e.target !== guestInputToggle) {
+                    guestPopover.classList.remove('active');
+                }
+            });
+
+            const updateGuestText = () => {
+                let text = `${counts.adults} Adult${counts.adults > 1 ? 's' : ''}`;
+                if (counts.children > 0) {
+                    text += `, ${counts.children} Child${counts.children > 1 ? 'ren' : ''}`;
+                }
+                guestCountText.textContent = text;
+            };
+
+            document.querySelectorAll('.btn-guest-circle').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const type = btn.dataset.type;
+                    const action = btn.dataset.action;
+                    const min = type === 'adults' ? 1 : 0;
+                    const max = 10;
+
+                    if (action === 'plus' && counts[type] < max) {
+                        counts[type]++;
+                    } else if (action === 'minus' && counts[type] > min) {
+                        counts[type]--;
+                    }
+
+                    document.getElementById(`count${type.charAt(0).toUpperCase() + type.slice(1)}`).textContent = counts[type];
+                    
+                    // Update disabled states
+                    const minusBtn = document.querySelector(`.btn-guest-circle[data-type="${type}"][data-action="minus"]`);
+                    const plusBtn = document.querySelector(`.btn-guest-circle[data-type="${type}"][data-action="plus"]`);
+                    minusBtn.disabled = counts[type] <= min;
+                    plusBtn.disabled = counts[type] >= max;
+
+                    updateGuestText();
+                });
+            });
+
+            // Form Submission / Validation
+
+            checkAvailabilityBtn.addEventListener('click', () => {
+                if (!checkInInput.value || !checkOutInput.value) {
+                    showNotif('Please select your stay dates');
+                    return;
+                }
+                
+                checkAvailabilityBtn.textContent = 'Searching...';
+                checkAvailabilityBtn.disabled = true;
+
+                // Redirect to Google Form with parameters instead of simulated API
+                setTimeout(() => {
+                    checkAvailabilityBtn.textContent = 'Check Availability';
+                    checkAvailabilityBtn.disabled = false;
+                    
+                    const checkIn = checkInInput.value;
+                    const checkOut = checkOutInput.value;
+                    const adults = counts.adults;
+                    const children = counts.children;
+                    
+                    // To do: replace with actual form URL and entry IDs
+                    const googleFormUrl = `https://docs.google.com/forms/d/e/1FAIpQLSc_YOUR_FORM_ID_HERE/viewform?usp=pp_url&entry.1=${checkIn}&entry.2=${checkOut}&entry.3=${adults}&entry.4=${children}`;
+                    
+                    window.location.href = googleFormUrl;
+                }, 800);
+            });
+
+            // Newsletter Logic
+            const newsletterBtn = document.getElementById('newsletterBtn');
+            const newsletterEmail = document.getElementById('newsletterEmail');
+            if(newsletterBtn) {
+                newsletterBtn.addEventListener('click', () => {
+                    if(newsletterEmail.value) {
+                        showNotif('Newsletter coming soon!');
+                        newsletterEmail.value = '';
+                    } else {
+                        showNotif('Please enter your email.');
+                    }
+                });
+            }
+
+            // Search Bar Animation Logic
+            const searchToggleBtn = document.getElementById('searchToggleBtn');
+            const searchContainer = document.querySelector('.search-container');
+            const searchInput = document.getElementById('searchInput');
+            
+            if(searchToggleBtn) {
+                searchToggleBtn.addEventListener('click', () => {
+                    searchContainer.classList.toggle('active');
+                    if(searchContainer.classList.contains('active')) {
+                        searchInput.focus();
+                    }
+                });
+            }
+
+            // Modal Logic (FAQ & Review)
+            const faqModalOverlay = document.getElementById('faqModalOverlay');
+            const reviewModalOverlay = document.getElementById('reviewModalOverlay');
+            const supportLink = document.getElementById('supportLink');
+            const leaveReviewBtn = document.getElementById('leaveReviewBtn');
+            const closeFaqModal = document.getElementById('closeFaqModal');
+            const closeReviewModal = document.getElementById('closeReviewModal');
+            
+            if(supportLink) {
+                supportLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    faqModalOverlay.classList.add('active');
+                });
+            }
+            if(leaveReviewBtn) {
+                leaveReviewBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    reviewModalOverlay.classList.add('active');
+                    // Reset modal state
+                    document.getElementById('lowRatingFeedback').style.display = 'none';
+                    document.getElementById('feedbackSuccess').style.display = 'none';
+                    document.getElementById('feedbackText').value = '';
+                    document.querySelectorAll('#reviewStars span').forEach(s => s.style.fontVariationSettings = "'FILL' 0");
+                });
+            }
+            
+            const closeModal = (modal) => modal.classList.remove('active');
+            
+            if(closeFaqModal) closeFaqModal.addEventListener('click', () => closeModal(faqModalOverlay));
+            if(closeReviewModal) closeReviewModal.addEventListener('click', () => closeModal(reviewModalOverlay));
+            
+            window.addEventListener('click', (e) => {
+                if(e.target === faqModalOverlay) closeModal(faqModalOverlay);
+                if(e.target === reviewModalOverlay) closeModal(reviewModalOverlay);
+            });
+
+            // Review Stars Rating Logic
+            const stars = document.querySelectorAll('#reviewStars span');
+            const lowRatingFeedback = document.getElementById('lowRatingFeedback');
+            const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+            const feedbackSuccess = document.getElementById('feedbackSuccess');
+            
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.getAttribute('data-val'));
+                    
+                    // Fill stars up to rating
+                    stars.forEach(s => {
+                        if(parseInt(s.getAttribute('data-val')) <= rating) {
+                            s.style.fontVariationSettings = "'FILL' 1";
+                            s.style.color = "var(--primary)";
+                        } else {
+                            s.style.fontVariationSettings = "'FILL' 0";
+                            s.style.color = "inherit";
+                        }
+                    });
+                    
+                    if(rating <= 3) {
+                        lowRatingFeedback.style.display = 'block';
+                    } else {
+                        lowRatingFeedback.style.display = 'none';
+                        closeModal(reviewModalOverlay);
+                        setTimeout(() => {
+                            // Redirect to Google Maps review
+                            window.open('https://maps.google.com/?q=Top+House+B%26B+Matatiele', '_blank');
+                        }, 300);
+                    }
+                });
+                
+                // Hover effect
+                star.addEventListener('mouseover', () => {
+                    const rating = parseInt(star.getAttribute('data-val'));
+                    stars.forEach(s => {
+                        if(parseInt(s.getAttribute('data-val')) <= rating) {
+                            s.style.opacity = '0.7';
+                        }
+                    });
+                });
+                star.addEventListener('mouseout', () => {
+                    stars.forEach(s => s.style.opacity = '1');
+                });
+            });
+            
+            if(submitFeedbackBtn) {
+                submitFeedbackBtn.addEventListener('click', () => {
+                    if(document.getElementById('feedbackText').value.trim() !== "") {
+                        feedbackSuccess.style.display = 'block';
+                        setTimeout(() => {
+                            closeModal(reviewModalOverlay);
+                        }, 2000);
+                    }
+                });
+            }
+
+            // Room specific booking buttons
+            document.querySelectorAll('.btn-room-book').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const roomName = btn.dataset.room;
+                    const bookingBar = document.querySelector('.booking-bar-wrapper');
+                    
+                    bookingBar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Flash the booking bar
+                    bookingBar.style.transition = 'transform 0.3s ease';
+                    bookingBar.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        bookingBar.style.transform = 'scale(1)';
+                        checkInInput.focus();
+                        if (roomName !== 'Room') {
+                            showNotif(`Checking availability for: ${roomName}`);
+                        }
+                    }, 300);
+                });
+            });
+
+            // CTA Booking Modal Logic
+            const ctaBookingModalOverlay = document.getElementById('ctaBookingModalOverlay');
+            const openCtaModalBtn = document.getElementById('openCtaModalBtn');
+            const closeCtaBookingModal = document.getElementById('closeCtaBookingModal');
+            const ctaSubmitBookingBtn = document.getElementById('ctaSubmitBookingBtn');
+            const ctaCheckInDate = document.getElementById('ctaCheckInDate');
+            const ctaCheckOutDate = document.getElementById('ctaCheckOutDate');
+            
+            if (openCtaModalBtn && ctaBookingModalOverlay) {
+                openCtaModalBtn.addEventListener('click', () => {
+                    ctaBookingModalOverlay.classList.add('active');
+                    if (typeof smartDates !== 'undefined') {
+                        ctaCheckInDate.min = smartDates.todayStr;
+                        ctaCheckOutDate.min = smartDates.todayStr;
+                        if (!ctaCheckInDate.value) ctaCheckInDate.value = smartDates.checkInStr;
+                        if (!ctaCheckOutDate.value) ctaCheckOutDate.value = smartDates.checkOutStr;
+                    }
+                });
+            }
+            if (closeCtaBookingModal) {
+                closeCtaBookingModal.addEventListener('click', () => {
+                    ctaBookingModalOverlay.classList.remove('active');
+                });
+            }
+            window.addEventListener('click', (e) => {
+                if(e.target === ctaBookingModalOverlay) ctaBookingModalOverlay.classList.remove('active');
+            });
+            
+            if (ctaSubmitBookingBtn) {
+                ctaSubmitBookingBtn.addEventListener('click', () => {
+                    if(!ctaCheckInDate.value || !ctaCheckOutDate.value) {
+                        alert("Please select dates first.");
+                        return;
+                    }
+                    ctaSubmitBookingBtn.textContent = 'Preparing...';
+                    ctaSubmitBookingBtn.disabled = true;
+                    setTimeout(() => {
+                        ctaSubmitBookingBtn.textContent = 'Continue to Booking';
+                        ctaSubmitBookingBtn.disabled = false;
+                        const checkIn = ctaCheckInDate.value;
+                        const checkOut = ctaCheckOutDate.value;
+                        const adults = document.getElementById('ctaAdults').value;
+                        const children = document.getElementById('ctaChildren').value;
+                        
+                        const googleFormUrl = `https://docs.google.com/forms/d/e/1FAIpQLSc_YOUR_FORM_ID_HERE/viewform?usp=pp_url&entry.1=${checkIn}&entry.2=${checkOut}&entry.3=${adults}&entry.4=${children}`;
+                        window.location.href = googleFormUrl;
+                    }, 800);
+                });
+            }
+            
+            // Dynamic check-out date logic for the modal
+            if(ctaCheckInDate && ctaCheckOutDate) {
+                ctaCheckInDate.addEventListener('change', (e) => {
+                    const newCheckIn = e.target.value;
+                    ctaCheckOutDate.min = newCheckIn;
+                    const checkInD = new Date(newCheckIn);
+                    const checkOutD = new Date(ctaCheckOutDate.value);
+                    if(!ctaCheckOutDate.value || checkOutD <= checkInD) {
+                        const nextDay = new Date(checkInD);
+                        nextDay.setDate(nextDay.getDate() + 1);
+                        const y = nextDay.getFullYear();
+                        const m = String(nextDay.getMonth() + 1).padStart(2, '0');
+                        const d = String(nextDay.getDate()).padStart(2, '0');
+                        ctaCheckOutDate.value = `${y}-${m}-${d}`;
+                    }
+                });
+            }
+
+            // Hero Actions
+            const heroQuickBookingBtn = document.getElementById('heroQuickBookingBtn');
+            const heroExploreAmenitiesBtn = document.getElementById('heroExploreAmenitiesBtn');
+            const heroAmenitiesModalOverlay = document.getElementById('heroAmenitiesModalOverlay');
+            const closeHeroAmenitiesModal = document.getElementById('closeHeroAmenitiesModal');
+            
+            if (heroQuickBookingBtn && ctaBookingModalOverlay) {
+                heroQuickBookingBtn.addEventListener('click', () => {
+                    ctaBookingModalOverlay.classList.add('active');
+                    if (typeof smartDates !== 'undefined') {
+                        ctaCheckInDate.min = smartDates.todayStr;
+                        ctaCheckOutDate.min = smartDates.todayStr;
+                        if (!ctaCheckInDate.value) ctaCheckInDate.value = smartDates.checkInStr;
+                        if (!ctaCheckOutDate.value) ctaCheckOutDate.value = smartDates.checkOutStr;
+                    }
+                });
+            }
+            
+            if (heroExploreAmenitiesBtn && heroAmenitiesModalOverlay) {
+                heroExploreAmenitiesBtn.addEventListener('click', () => {
+                    heroAmenitiesModalOverlay.classList.add('active');
+                });
+            }
+            
+            if (closeHeroAmenitiesModal) {
+                closeHeroAmenitiesModal.addEventListener('click', () => {
+                    heroAmenitiesModalOverlay.classList.remove('active');
+                });
+            }
+            
+            window.addEventListener('click', (e) => {
+                if(e.target === heroAmenitiesModalOverlay) heroAmenitiesModalOverlay.classList.remove('active');
+            });
+
+        });
+    </script>
 </body>
 </html>
