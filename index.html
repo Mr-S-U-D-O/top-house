@@ -224,24 +224,33 @@
                         <span class="guestbook-subtitle">Our Shared Moments</span>
                         <h3 class="guestbook-title">The Guest Book</h3>
                     </div>
-                    <button class="btn-outline-large" id="leaveReviewBtn" style="cursor: pointer; background: transparent; border: 1px solid var(--outline); color: var(--on-surface); padding: 0.5rem 1rem; border-radius: 4px;">
-                        Leave a review <span class="material-symbols-outlined">rate_review</span>
+                    <button class="btn-nav-primary" id="leaveReviewBtn" style="height: auto; padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 0.75rem;">
+                        Leave a review <span class="material-symbols-outlined" style="font-size: 1.25rem;">rate_review</span>
                     </button>
                 </div>
 
                 <div class="guestbook-grid">
                     <!-- Main Review -->
                     <div class="review-large">
-                        <div class="reviewer-img">
-                            <img alt="Portrait of a smiling mature guest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKY3d-nSE5vFsDtyVUh21YAP6oP7wH-WvgYEAcXCIf-hmQolMLDwJJLXuqp-IIEQBWEQYgwmZoKYReBoF10M06i4c4mQH9J3dxRlmNd5gpu30WJsgsRU4PevigzNUiRV2JvI6008il8lGUKWicFB_rMYIZyAnDnUCsJAFdtGYp6tSRT9pEn27BwGcBshlL7IWJY6Ce9xU36ZMKaxL44vm15Bgb4Szl5EQbXC_vJqWm5_LgvomY7fKSDfIEFCCQmYJ1p3mC6BKBp0"/>
+                        <div class="reviewer-img-container">
+                            <div class="reviewer-img">
+                                <img alt="A mature guest smiling warmly" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400&auto=format&fit=crop"/>
+                            </div>
+                            <div class="verified-badge">
+                                <span class="material-symbols-outlined">verified</span>
+                                Verified
+                            </div>
                         </div>
                         <div class="review-content">
-                            <div class="review-stars">
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
-                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <div class="review-trust-row">
+                                <div class="review-stars">
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                                </div>
+                                <img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" alt="Google" class="review-source-logo">
                             </div>
                             <p class="review-quote">"Returning here after 10 years felt like coming home. The gardens have matured beautifully, but the warmth of the hospitality remains exactly as I remembered it."</p>
                             <p class="review-author-primary">— David S., Regular since 2012</p>
@@ -250,6 +259,16 @@
 
                     <!-- Small Review -->
                     <div class="review-small">
+                        <div class="review-source-row">
+                             <div class="review-stars-small">
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                                <span class="material-symbols-outlined">star</span>
+                            </div>
+                            <img src="https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png" alt="Google" class="review-source-logo-sm">
+                        </div>
                         <p class="review-small-quote">"The caregivers here anticipated our every need. A truly spiritual escape in the heart of the mountains."</p>
                         <div>
                             <p class="review-author-secondary">The Miller Family</p>
@@ -260,17 +279,19 @@
                     <!-- Staff Member -->
                     <div class="staff-card">
                         <div class="staff-img">
-                            <img alt="Staff member smiling warmly" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe7GUG3-nGklcKt30gY3Do4G9_oJqdXRCd3shl7CvYH2WjMEELF2J0OIfB1Z5ioldxuSTA2c80IkUGxBj0hHDM6Beckx8VjVlSzCIB9MrqPFWdQg7j5mczEaOmIw6UMMIRHjaKtWg3-DoDTL_Y-et3GCK0FBAWVikDaW_uEGxqZVAFM6HcwZdhhIJX-hJF193u_GYiak-GI8aNyreP5SymsCp2GsvvUJtusm_-36G4QhuUyXU75tzL90BlVdpjM0O5AGz1mHXaSLo"/>
+                            <img alt="Professional staff smiling warmly" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=400&auto=format&fit=crop"/>
                         </div>
-                        <h4 class="staff-name">Meet Auntie Grace</h4>
-                        <p class="staff-desc">Our head of hospitality for 18 years. She knows how you take your coffee before you even ask.</p>
+                        <div class="staff-info">
+                            <h4 class="staff-name">Meet Auntie Grace</h4>
+                            <p class="staff-title">Head of Hospitality – 18 Years</p>
+                            <p class="staff-desc">"She knows how you take your coffee before you even ask."</p>
+                        </div>
                     </div>
 
-                    <!-- Gallery Feature -->
                     <div class="gallery-feature">
-                        <img alt="Group of friends laughing around a patio fireplace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0I9l5QIm6Abt8e94leHPNOx5l2FXr1ld2yL9MQcd_IYcVq5waRChYWvbzHa3Hnbx6sfsEPYNf4zHMfj-TqZgR7a4WGMUaXY2s8KX2QAHpJ2RZe0A3_w0xhrfFuC9ZzcaZPrVN0BbNfi9KNuuuy5ibf0DDKYz6b-oZMgIN2jtp-bS-d_Z_dxHt_d8YaWA6rS2YB1cjNF2iuj_sJST8BhTPLKIQw7sd_TwCRnVLgWmScRlkD_mX5WMUCxQhmeo2EX26MZZQQgMYS-w"/>
+                        <img alt="Warm atmospheric fireplace scene" src="https://images.unsplash.com/photo-1520038410233-7141ffa66000?q=80&w=800&auto=format&fit=crop"/>
                         <div class="gallery-overlay">
-                            <p class="gallery-overlay-text">Laughter echoes in the garden</p>
+                            <p class="gallery-overlay-text">Warmth in every corner</p>
                         </div>
                     </div>
                 </div>
@@ -286,41 +307,105 @@
                 </div>
 
                 <div class="rooms-grid">
-                    <!-- Heritage Suite -->
-                    <div class="room-card">
-                        <div class="room-img-wrap">
-                            <img alt="Elegant suite with hardwood floors and mountain views" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4EI9vaqdlNr_DbY28dixShmm3_L2M-EbGLpSgl-E57zYZ4yDxcXfo6VomfPirLMuKd-YSzt-tk4r9VAeXEGycLBUtybyrvzA6oA-vVigBXHc2wnuZgReuenrYLhdF3V7JuIVA9-FIJg9q-uEul0GfUtDYrzl-ER0-lQLSsF89uKTme7euCjSQYOYHr9RxAmocVvH8EyvskF48z0Eb78iXnrzuYokLs4U-x6_aoCzDEONwCtoNGolFxWlPcMC_jBf1n623PEb91X8"/>
-                            <div class="room-badge">Most Loved</div>
-                        </div>
-                        <div class="room-info">
-                            <div>
-                                <h4 class="room-name">The Heritage Suite</h4>
-                                <p class="room-features">King Bed • Mountain View • Private Hearth</p>
-                            </div>
-                            <div class="room-price-box">
-                                <p class="room-price-old">R2,200</p>
-                                <p class="room-price">R1,850 <span>/night</span></p>
-                            </div>
-                        </div>
-                        <button class="room-btn btn-room-book" data-room="Room">Check Availability</button>
-                    </div>
+                    <!-- INDEX_ROOMS_START -->
 
-                    <!-- Garden Terrace -->
-                    <div class="room-card">
-                        <div class="room-img-wrap">
-                            <img alt="Cozy garden facing room with soft linens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlJ6c4TQHtWQajfUF2O3GmBkzDob-HQdPE1wVN6gvZovbpOchfxFOvJnaophEGib8lwaJOGFera0ygYdA7ihe6EFKaUlwxMtD9Y8nP4N0nS1hHrf6bndnltf_Z0KHeVIgYt7Z0uQGFzgA3Pqd2FRVYpAz7UllDlfwy0zWHRX8WPfLbhlJUgrkI6MLdTmqjgqm1Nl3zZWM9IP29p8u5oebodXRwAN1loJW0cOQ7MlURYUNcGLPo-ZmxIJBhhGjB1z3ZqfzJtgstTGw"/>
-                        </div>
-                        <div class="room-info">
-                            <div>
-                                <h4 class="room-name">The Garden Terrace</h4>
-                                <p class="room-features">Queen Bed • Direct Garden Access • Bath Tub</p>
-                            </div>
-                            <div class="room-price-box">
-                                <p class="room-price">R1,450 <span>/night</span></p>
-                            </div>
-                        </div>
-                        <button class="room-btn btn-room-book" data-room="Room">Check Availability</button>
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img alt="The Heritage Suite" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4EI9vaqdlNr_DbY28dixShmm3_L2M-EbGLpSgl-E57zYZ4yDxcXfo6VomfPirLMuKd-YSzt-tk4r9VAeXEGycLBUtybyrvzA6oA-vVigBXHc2wnuZgReuenrYLhdF3V7JuIVA9-FIJg9q-uEul0GfUtDYrzl-ER0-lQLSsF89uKTme7euCjSQYOYHr9RxAmocVvH8EyvskF48z0Eb78iXnrzuYokLs4U-x6_aoCzDEONwCtoNGolFxWlPcMC_jBf1n623PEb91X8"/>
+                    <div class="room-badge">Most Loved</div>
+                </div>
+                <div class="room-info">
+                    <div>
+                        <h4 class="room-name">The Heritage Suite</h4>
+                        <p class="room-features">King Bed • Mountain View • Private Hearth</p>
                     </div>
+                    <div class="room-price-box">
+                        <p class="room-price-old">R2,200</p>
+                        <p class="room-price">R1,850 <span>/night</span></p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem">
+                    <button class="room-btn btn-room-book" onclick="window.location.href='index.html#checkInDate'">Check Availability</button>
+                    <button class="room-btn btn-outline" onclick="window.location.href='rooms/heritage-suite.html'">View Details</button>
+                </div>
+            </div>
+        
+
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img alt="The Garden Terrace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlJ6c4TQHtWQajfUF2O3GmBkzDob-HQdPE1wVN6gvZovbpOchfxFOvJnaophEGib8lwaJOGFera0ygYdA7ihe6EFKaUlwxMtD9Y8nP4N0nS1hHrf6bndnltf_Z0KHeVIgYt7Z0uQGFzgA3Pqd2FRVYpAz7UllDlfwy0zWHRX8WPfLbhlJUgrkI6MLdTmqjgqm1Nl3zZWM9IP29p8u5oebodXRwAN1loJW0cOQ7MlURYUNcGLPo-ZmxIJBhhGjB1z3ZqfzJtgstTGw"/>
+                    <div class="room-badge">Peaceful</div>
+                </div>
+                <div class="room-info">
+                    <div>
+                        <h4 class="room-name">The Garden Terrace</h4>
+                        <p class="room-features">Queen Bed • Direct Garden Access • Bath Tub</p>
+                    </div>
+                    <div class="room-price-box">
+                        
+                        <p class="room-price">R1,450 <span>/night</span></p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem">
+                    <button class="room-btn btn-room-book" onclick="window.location.href='index.html#checkInDate'">Check Availability</button>
+                    <button class="room-btn btn-outline" onclick="window.location.href='rooms/garden-terrace.html'">View Details</button>
+                </div>
+            </div>
+        
+
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img alt="Single Room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvvuwdEPZ2Rsvm06o_fkQrUwOYTQeIe61F1TZ6OiRKpyVjX16RO1nAvKLDQL5Ruj7WZfXgT47iSr-90qrikXcAi_B7mKL82rhkdGR6ydNLwiay2fhWbh30FXHton4AnfjIShVlhlPRqc2Q34ScoZUeVOJRUESXM5p35CuQYm_xR6393ofcfl9p27BGkAtUHqQbfVUideJUDfrrnEm3C2E8ge8d_2VouT2WnyhgVKNM-2lLnI0LBoXGjCxwwm9I7XoxiV6q7OgJuuo"/>
+                    <div class="room-badge">Peaceful</div>
+                </div>
+                <div class="room-info">
+                    <div>
+                        <h4 class="room-name">Single Room</h4>
+                        <p class="room-features">Single Bed • Fast Wi-Fi • Quiet Zone</p>
+                    </div>
+                    <div class="room-price-box">
+                        
+                        <p class="room-price">R950 <span>/night</span></p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem">
+                    <button class="room-btn btn-room-book" onclick="window.location.href='index.html#checkInDate'">Check Availability</button>
+                    <button class="room-btn btn-outline" onclick="window.location.href='rooms/single-room.html'">View Details</button>
+                </div>
+            </div>
+        
+
+            <div class="room-card">
+                <div class="room-img-wrap">
+                    <img alt="Sharing / Family Room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrpXd512ST69_6b2Vt3Evv6_tMCwkVzZzKAx9-a8l2wj9znQuMXnowgFrYMdFA1hXzDuqSJBSLJJt3ilTBIgcq5Ymu0TA4Hp_dIBkrWMRqhHzCqVarSnbcbyUultSDU6exgvgqC14gv-rbvWCs3gKYe_6zV4AfBLiIfx7oJefxmTxYAwJxfYTEbBDuRqcemjDphDUDZIc04tUR5-AFLIlO_t0FjdGYkExdUQdY5cFQf4ce3ZCLilUXalySGfg4G0MM422ywLiswVg"/>
+                    <div class="room-badge">Spacious</div>
+                </div>
+                <div class="room-info">
+                    <div>
+                        <h4 class="room-name">Sharing / Family Room</h4>
+                        <p class="room-features">Queen & 2 Singles • Living Area • Family Bath</p>
+                    </div>
+                    <div class="room-price-box">
+                        
+                        <p class="room-price">R2,500 <span>/night</span></p>
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem">
+                    <button class="room-btn btn-room-book" onclick="window.location.href='index.html#checkInDate'">Check Availability</button>
+                    <button class="room-btn btn-outline" onclick="window.location.href='rooms/sharing-family-room.html'">View Details</button>
+                </div>
+            </div>
+        
+<!-- INDEX_ROOMS_END -->
+                </div>
+                
+                <!-- Pagination Controls -->
+                <div class="pagination-container" id="index-pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 2rem; align-items: center;">
+                </div>
+
+                <!-- View All Rooms CTA -->
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn-large btn-outline-large" onclick="window.location.href='accommodation.html'">View All Rooms</button>
                 </div>
             </div>
         </section>
@@ -965,5 +1050,13 @@
 
         });
     </script>
+    <!-- Room Pagination Logic -->
+    <script src="scripts/pagination.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initPagination('index-pagination', '.rooms-grid', 4, 'index');
+        });
+    </script>
+<script id="rooms-data" type="application/json">[{"id":"heritage-suite","name":"The Heritage Suite","badge":"Most Loved","badgeClass":"room-bento-badge-1","shortFeatures":"King Bed • Mountain View • Private Hearth","description":"Perfect for solo travelers or corporate stays. Featuring a private en-suite bathroom and a quiet workspace with garden views.","longDescription":"Immerse yourself in history with The Heritage Suite. This spacious sanctuary has been meticulously restored to preserve its original charm while offering modern luxury. The suite features a private hearth for cozy evenings, expansive windows that frame the distant Matatiele mountains, and a dedicated workspace for those who need to stay connected. The en-suite bathroom boasts premium fixtures and locally sourced organic amenities, ensuring a restorative stay.","highlights":["Original 19th-century hardwood floors","Private wood-burning hearth","Uninterrupted views of the Matatiele mountain range","Premium king-sized bed with Egyptian cotton linens"],"amenities":[{"icon":"shower","text":"En-suite Shower"},{"icon":"work","text":"Quiet Workspace"},{"icon":"landscape","text":"Garden Views"},{"icon":"ac_unit","text":"Climate Control"},{"icon":"wifi","text":"High-Speed Wi-Fi"},{"icon":"coffee_maker","text":"Nespresso Machine"}],"price":"R1,850","oldPrice":"R2,200","image":"https://lh3.googleusercontent.com/aida-public/AB6AXuB4EI9vaqdlNr_DbY28dixShmm3_L2M-EbGLpSgl-E57zYZ4yDxcXfo6VomfPirLMuKd-YSzt-tk4r9VAeXEGycLBUtybyrvzA6oA-vVigBXHc2wnuZgReuenrYLhdF3V7JuIVA9-FIJg9q-uEul0GfUtDYrzl-ER0-lQLSsF89uKTme7euCjSQYOYHr9RxAmocVvH8EyvskF48z0Eb78iXnrzuYokLs4U-x6_aoCzDEONwCtoNGolFxWlPcMC_jBf1n623PEb91X8","galleryImages":["https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=1000"]},{"id":"garden-terrace","name":"The Garden Terrace","badge":"Peaceful","badgeClass":"room-bento-badge-2","shortFeatures":"Queen Bed • Direct Garden Access • Bath Tub","description":"A cozy garden facing room with soft linens, direct access to the garden and a comfortable bathtub.","longDescription":"The Garden Terrace room is an oasis of tranquility, designed to blur the lines between indoor comfort and outdoor beauty. Step directly from your room into our lush heritage gardens, where you can enjoy your morning coffee surrounded by birdsong. Inside, the room is bathed in natural light, featuring elegant rustic-chic decor, an incredibly comfortable queen-sized bed, and a spacious en-suite bathroom with a deep soaking tub perfect for unwinding after a day of exploration.","highlights":["French doors opening directly to the private garden path","Deep soaking bathtub for ultimate relaxation","Abundant natural light throughout the day","Steps away from our historic outdoor pavilion"],"amenities":[{"icon":"bathtub","text":"En-suite Bath Tub"},{"icon":"nature_people","text":"Direct Garden Access"},{"icon":"local_florist","text":"Fresh Cut Flowers"},{"icon":"coffee","text":"Morning Coffee Station"}],"price":"R1,450","oldPrice":null,"image":"https://lh3.googleusercontent.com/aida-public/AB6AXuBlJ6c4TQHtWQajfUF2O3GmBkzDob-HQdPE1wVN6gvZovbpOchfxFOvJnaophEGib8lwaJOGFera0ygYdA7ihe6EFKaUlwxMtD9Y8nP4N0nS1hHrf6bndnltf_Z0KHeVIgYt7Z0uQGFzgA3Pqd2FRVYpAz7UllDlfwy0zWHRX8WPfLbhlJUgrkI6MLdTmqjgqm1Nl3zZWM9IP29p8u5oebodXRwAN1loJW0cOQ7MlURYUNcGLPo-ZmxIJBhhGjB1z3ZqfzJtgstTGw","galleryImages":["https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1616047006789-b7af5afb8c20?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1583847268964-b28ce8f25f2b?auto=format&fit=crop&q=80&w=1000"]},{"id":"single-room","name":"Single Room","badge":"Peaceful","badgeClass":"room-bento-badge-1","shortFeatures":"Single Bed • Fast Wi-Fi • Quiet Zone","description":"Perfect for solo travelers or corporate stays. Featuring a private en-suite bathroom and a compact kitchenette.","longDescription":"Designed thoughtfully for the solo traveler, this efficient yet elegant space offers everything you need for a comfortable stay. Tucked away in a quiet wing of the guesthouse, it ensures a peaceful environment for resting or working. The room includes a smart kitchenette, allowing for light meal preparation, and a dedicated high-speed internet connection, making it an ideal choice for business visitors or those on an extended stay.","highlights":["Located in the quietest part of the property","Smart kitchenette for simple self-catering","Dedicated high-speed Wi-Fi router","Ergonomic work setup"],"amenities":[{"icon":"shower","text":"En-suite Shower"},{"icon":"kitchen","text":"Compact Kitchenette"},{"icon":"wifi","text":"Dedicated Wi-Fi"},{"icon":"iron","text":"Ironing Facilities"}],"price":"R950","oldPrice":null,"image":"https://lh3.googleusercontent.com/aida-public/AB6AXuDvvuwdEPZ2Rsvm06o_fkQrUwOYTQeIe61F1TZ6OiRKpyVjX16RO1nAvKLDQL5Ruj7WZfXgT47iSr-90qrikXcAi_B7mKL82rhkdGR6ydNLwiay2fhWbh30FXHton4AnfjIShVlhlPRqc2Q34ScoZUeVOJRUESXM5p35CuQYm_xR6393ofcfl9p27BGkAtUHqQbfVUideJUDfrrnEm3C2E8ge8d_2VouT2WnyhgVKNM-2lLnI0LBoXGjCxwwm9I7XoxiV6q7OgJuuo","galleryImages":["https://images.unsplash.com/photo-1522771731478-44eb939cc804?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1621293954908-907159247fc8?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1595526114035-0d45ed16cf37?auto=format&fit=crop&q=80&w=1000"]},{"id":"sharing-family-room","name":"Sharing / Family Room","badge":"Spacious","badgeClass":"room-bento-badge-2","shortFeatures":"Queen & 2 Singles • Living Area • Family Bath","description":"Generous layouts designed for families or small groups. Equipped with full kitchenettes for those who enjoy home-cooked meals.","longDescription":"Create lasting memories in our expansive Family Room. This generously proportioned suite provides ample space for groups or families to spread out and relax. It features a master area with a queen bed and a separate alcove with two single beds. A comfortable central living area brings everyone together, while the fully equipped kitchenette means you can prepare family meals just like at home. The large family bathroom ensures morning routines go smoothly.","highlights":["Separated sleeping areas for privacy","Fully equipped kitchenette with dining table","Large family-sized en-suite bathroom","Comfortable lounge seating area"],"amenities":[{"icon":"bathtub","text":"Full En-suite Bath"},{"icon":"kitchen","text":"Full Kitchenette"},{"icon":"chair","text":"Lounge Area"},{"icon":"tv","text":"Smart TV with Streaming"}],"price":"R2,500","oldPrice":null,"image":"https://lh3.googleusercontent.com/aida-public/AB6AXuBrpXd512ST69_6b2Vt3Evv6_tMCwkVzZzKAx9-a8l2wj9znQuMXnowgFrYMdFA1hXzDuqSJBSLJJt3ilTBIgcq5Ymu0TA4Hp_dIBkrWMRqhHzCqVarSnbcbyUultSDU6exgvgqC14gv-rbvWCs3gKYe_6zV4AfBLiIfx7oJefxmTxYAwJxfYTEbBDuRqcemjDphDUDZIc04tUR5-AFLIlO_t0FjdGYkExdUQdY5cFQf4ce3ZCLilUXalySGfg4G0MM422ywLiswVg","galleryImages":["https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1565182999561-18d7dc61c393?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&q=80&w=1000"]},{"id":"manor-room","name":"The Manor Room","badge":"Classic","badgeClass":"room-bento-badge-1","shortFeatures":"Twin Beds • Manor Views • Work Desk","description":"A classic room with twin beds and views overlooking the historic manor house. Ideal for friends traveling together.","longDescription":"Experience the classic elegance of The Manor Room, offering picturesque views of our historic main building and courtyard. Ideally suited for friends traveling together or colleagues on a business trip, this room features two plush twin beds that can be configured into a king upon request. The decor pays homage to the region's heritage with subtle industrial touches, creating a sophisticated yet incredibly comfortable atmosphere.","highlights":["Flexible bedding configuration (Twin or King)","Beautiful views of the historic courtyard","Heritage-inspired interior design","Well-lit dedicated workspace"],"amenities":[{"icon":"shower","text":"En-suite Shower"},{"icon":"coffee_maker","text":"Coffee Station"},{"icon":"desk","text":"Work Desk"},{"icon":"safe","text":"In-room Safe"}],"price":"R1,200","oldPrice":"R1,400","image":"https://lh3.googleusercontent.com/aida-public/AB6AXuCJnwjx81EIXs2J0LsFKO7b9Xm7RUOR0pp4e9_FBKS-VQeGpf_TQx7wZSxNoAhGQPzzL45-g8D6LLiXSRIb3U_6Ticx9QNq6qUTfp3Ke134csr3wDam4O8vqxQ57XdMjDxLUy2FfrgonegFoZVu_WqSLkTYU9ASskjf5PpWoSj3pii9_0mHW2_CQKibHPnbYXzB26HYoqr4X1cnNf3i0qg70o-Me77a3qeRhttooicR8wO-V9BlnhvN9S_M6_JQWz42EfjkBlcZhFQ","galleryImages":["https://images.unsplash.com/photo-1595526114035-0d45ed16cf37?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1617859047452-8510bcf207fd?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?auto=format&fit=crop&q=80&w=1000"]},{"id":"balcony-suite","name":"The Balcony Suite","badge":"Premium","badgeClass":"room-bento-badge-1","shortFeatures":"King Bed • Mountain Views • Private Balcony","description":"Our finest suite offering panoramic views of the Matatiele mountains from a private, sun-drenched balcony.","longDescription":"Elevate your stay in our crown jewel, The Balcony Suite. This premium accommodation boasts unparalleled, sweeping views of the surrounding Matatiele mountains that can be enjoyed from your private, sun-drenched balcony. The interior is a masterpiece of design, featuring a luxurious king bed, a curated mini-bar, and a spacious sitting area. The bathroom is equally impressive, offering premium amenities and spa-like features for ultimate indulgence.","highlights":["Expansive private balcony with seating","Panoramic views of the surrounding mountains","Curated premium mini-bar selection","Luxurious bathroom with luxury toiletries"],"amenities":[{"icon":"balcony","text":"Private Balcony"},{"icon":"king_bed","text":"Premium King Bed"},{"icon":"wine_bar","text":"Mini Bar"},{"icon":"spa","text":"Spa Bathrobes"}],"price":"R2,100","oldPrice":"R2,500","image":"https://lh3.googleusercontent.com/aida-public/AB6AXuCYnZytYPYmALCBhBMW1jblpDGxNKtoC9K46StgkmW6hX_CGIF0AUA7s6BApyWlacILEQDnu4s8vFNB09XeczGycwtbHPaZtu7kfsLEduVMjK1hiGxBnEg9prXfNJdVhXrV1lQxTQ7H3O8A43NPhfHoH8gNSyTM5jMfMtz5MimC1-SLH0NfBoyfknsMEptDSRl_-ULcK9D-IiECqQuy41JZvJDtcXjjN_UQg88Re7jCHsc4rYdx6ctlxPO44qWNnOMrAR55Phhu5C8","galleryImages":["https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&q=80&w=1000"]},{"id":"mountain-retreat","name":"Mountain Retreat","badge":"Views","badgeClass":"room-bento-badge-2","shortFeatures":"Queen Bed • Fireplace • Panoramic Windows","description":"A quiet retreat with spectacular views and a cozy fireplace for those cold winter nights in the mountains.","longDescription":"The Mountain Retreat is your secluded hideaway, perfect for romantic escapes or deep relaxation. Featuring oversized panoramic windows, the room brings the dramatic landscape indoors. As the crisp mountain air sets in during the evening, warm up beside your private fireplace with a glass of local wine. The decor combines rustic mountain charm with refined elegance, ensuring a comfortable and memorable stay regardless of the season.","highlights":["Private indoor fireplace with complimentary wood","Oversized panoramic windows framing the landscape","Secluded location for maximum privacy","Plush seating area perfectly positioned for sunset views"],"amenities":[{"icon":"fireplace","text":"Private Fireplace"},{"icon":"landscape","text":"Mountain Views"},{"icon":"wine_bar","text":"Complimentary Wine"},{"icon":"bed","text":"Electric Blankets"}],"price":"R1,600","oldPrice":null,"image":"https://lh3.googleusercontent.com/aida-public/AB6AXuCn8YVjOHMsYmftGTSoBqHactzfm-4yvKAoV2VSTc-vQvzGmK4i_rgZt7U2kTizODd1j7Fddp1rYbUtVFkDYSDuDzSR_MN_Tbk82VMnTG3mpG7X86tMIQYYiq0bO8zWc-hFGEunbl3Hbpk5k2WJVxUfbgnSR3UUpqjMacCNaIRiNYXdQD25PAilUXalySGfg4G0MM422ywLiswVg","galleryImages":["https://images.unsplash.com/photo-1522771731478-44eb939cc804?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=1000","https://images.unsplash.com/photo-1502005097973-f5aa2ca08d23?auto=format&fit=crop&q=80&w=1000"]}]</script>
 </body>
 </html>

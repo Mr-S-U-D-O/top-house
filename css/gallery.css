@@ -50,12 +50,6 @@
 .cta-title { font-family: var(--font-headline); font-size: 1.875rem; color: var(--primary); margin: 0 0 1rem; }
 @media (min-width: 768px) { .cta-title { font-size: 2.25rem; } }
 .cta-desc { color: var(--on-surface-variant); margin: 0 0 2rem; line-height: 1.625; }
-.cta-actions { display: flex; flex-direction: column; justify-content: center; gap: 1rem; align-items: center; }
-@media (min-width: 640px) { .cta-actions { flex-direction: row; } }
-.btn-cta-main { background-color: var(--primary); color: var(--on-primary); padding: 1rem 2.5rem; border-radius: 0.75rem; font-weight: 500; transition: background-color 0.2s; border: none; font-family: inherit; cursor: pointer; }
-.btn-cta-main:hover { background-color: var(--primary-container); }
-.btn-cta-alt { background-color: var(--tertiary-container); color: var(--on-tertiary-container); padding: 1rem 2.5rem; border-radius: 0.75rem; font-weight: 500; transition: opacity 0.2s; border: none; font-family: inherit; cursor: pointer; }
-.btn-cta-alt:hover { opacity: 0.9; }
 
 /* Decorative Orbs */
 .decor-orb-1 { position: absolute; width: 16rem; height: 16rem; background-color: rgba(149, 247, 186, 0.2); border-radius: 50%; filter: blur(3rem); top: -6rem; right: -6rem; z-index: 0; pointer-events: none; }

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Balcony Suite | Top House B&amp;B</title>
+    <!-- Linked Custom CSS -->
+    <link href="../css/global.css" rel="stylesheet"/>
+    <link href="../css/accommodation.css" rel="stylesheet"/>
+    <style>
+        .rd-hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 4rem;
+        }
+        .rd-hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+        .rd-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .rd-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,48,26,0.9) 0%, rgba(0,48,26,0.2) 60%, transparent 100%);
+            z-index: -1;
+        }
+        .rd-hero-content {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            color: #fff;
+        }
+        .rd-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .rd-title {
+            font-family: var(--font-headline);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin: 0 0 1rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        @media (min-width: 768px) {
+            .rd-title { font-size: 5rem; }
+        }
+        .rd-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin: 0;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+        
+        .rd-main-container {
+            max-width: 1280px;
+            margin: -4rem auto 6rem;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+        @media (min-width: 1024px) {
+            .rd-main-container {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+        
+        .rd-content-card {
+            background: var(--surface-container-lowest);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,48,26,0.05);
+        }
+        
+        .rd-section {
+            margin-bottom: 4rem;
+        }
+        .rd-section:last-child { margin-bottom: 0; }
+        
+        .rd-section-title {
+            font-family: var(--font-headline);
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0 0 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .rd-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 3rem;
+            height: 3px;
+            background: var(--tertiary-fixed-dim);
+            border-radius: 3px;
+        }
+        
+        .rd-desc {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--on-surface-variant);
+        }
+        
+        .rd-highlights {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            background: var(--surface-container-low);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+        @media (min-width: 600px) {
+            .rd-highlights { grid-template-columns: 1fr 1fr; }
+        }
+        .rd-highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            color: var(--on-surface);
+            font-weight: 500;
+        }
+        .rd-highlight-item .material-symbols-outlined {
+            color: #047857;
+            font-size: 1.5rem;
+        }
+        
+        .rd-amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        @media (min-width: 600px) {
+            .rd-amenities-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .rd-amenity-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: var(--on-surface-variant);
+            font-size: 0.95rem;
+        }
+        .rd-amenity-item .material-symbols-outlined {
+            color: var(--primary);
+            font-size: 2rem;
+            background: var(--secondary-container);
+            width: max-content;
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+        }
+
+        .rd-sidebar {
+            position: sticky;
+            top: 120px;
+        }
+        
+        .rd-booking-card {
+            background: var(--surface-container-lowest);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,48,26,0.05);
+            text-align: center;
+        }
+        .rd-price-box {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--outline-variant);
+        }
+        .rd-price-val {
+            font-family: var(--font-headline);
+            font-size: 3rem;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .rd-price-note {
+            color: var(--on-surface-variant);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .rd-booking-card .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+        .rd-booking-card label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .rd-booking-card input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--outline-variant);
+            border-radius: 0.5rem;
+            background: var(--surface-container-low);
+            font-family: inherit;
+            color: var(--on-surface);
+            font-size: 1rem;
+        }
+        .rd-booking-card input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .rd-btn-book {
+            width: 100%;
+            padding: 1.25rem;
+            background: var(--secondary);
+            color: var(--on-secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .rd-btn-book:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,48,26,0.15);
+        }
+
+        .rd-gallery {
+            max-width: 1280px;
+            margin: 0 auto 6rem;
+            padding: 0 2rem;
+        }
+        .rd-gallery-title {
+            text-align: center;
+            font-family: var(--font-headline);
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+        .rd-gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 600px) {
+            .rd-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .rd-gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            /* Make first image span 2 columns and 2 rows */
+            .rd-gallery-item:first-child {
+                grid-column: span 2;
+                grid-row: span 2;
+            }
+        }
+        .rd-gallery-item {
+            border-radius: 1rem;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            transition: transform 0.4s;
+        }
+        .rd-gallery-item:hover { transform: scale(1.02); }
+        .rd-gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-nav">
+        <div class="nav-top">
+            <div class="nav-logo">Top House B&amp;B</div>
+            <div class="nav-contact-info">
+                <div class="contact-item">
+                    <span class="material-symbols-outlined">call</span>
+                    <span>+27 (0) 39 123 4567</span>
+                </div>
+                <div class="contact-item">
+                    <span class="material-symbols-outlined">mail</span>
+                    <span>stay@tophousebb.co.za</span>
+                </div>
+            </div>
+            <div class="nav-cta">
+                <button class="btn-nav-primary" onclick="window.location.href='../index.html#checkInDate'">Book Now</button>
+            </div>
+            <div class="mobile-toggle">
+                <span class="material-symbols-outlined">menu</span>
+            </div>
+        </div>
+        <div class="nav-bottom">
+            <div class="nav-bottom-content">
+                <nav class="nav-links">
+                    <a href="../index.html">Home</a>
+                    <a href="../about.html">About Us</a>
+                    <a href="../accommodation.html" class="active">Rooms</a>
+                    <a href="../attractions.html">Attractions</a>
+                    <a href="../gallery.html">Gallery</a>
+                    <a href="../contact.html">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="rd-hero">
+            <div class="rd-hero-bg">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYnZytYPYmALCBhBMW1jblpDGxNKtoC9K46StgkmW6hX_CGIF0AUA7s6BApyWlacILEQDnu4s8vFNB09XeczGycwtbHPaZtu7kfsLEduVMjK1hiGxBnEg9prXfNJdVhXrV1lQxTQ7H3O8A43NPhfHoH8gNSyTM5jMfMtz5MimC1-SLH0NfBoyfknsMEptDSRl_-ULcK9D-IiECqQuy41JZvJDtcXjjN_UQg88Re7jCHsc4rYdx6ctlxPO44qWNnOMrAR55Phhu5C8" alt="The Balcony Suite">
+            </div>
+            <div class="rd-hero-gradient"></div>
+            
+            <div class="rd-hero-content">
+                <div class="rd-badge">Premium</div>
+                <h1 class="rd-title">The Balcony Suite</h1>
+                <p class="rd-subtitle">King Bed • Mountain Views • Private Balcony</p>
+            </div>
+        </section>
+
+        <section class="rd-main-container">
+            <div class="rd-content-card">
+                
+                <div class="rd-section">
+                    <h2 class="rd-section-title">The Experience</h2>
+                    <div class="rd-desc">
+                        Elevate your stay in our crown jewel, The Balcony Suite. This premium accommodation boasts unparalleled, sweeping views of the surrounding Matatiele mountains that can be enjoyed from your private, sun-drenched balcony. The interior is a masterpiece of design, featuring a luxurious king bed, a curated mini-bar, and a spacious sitting area. The bathroom is equally impressive, offering premium amenities and spa-like features for ultimate indulgence.
+                    </div>
+                </div>
+
+                <div class="rd-section">
+                    <h2 class="rd-section-title">Why You'll Love It</h2>
+                    <div class="rd-highlights">
+                        
+                <div class="rd-highlight-item">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Expansive private balcony with seating</span>
+                </div>
+            
+
+                <div class="rd-highlight-item">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Panoramic views of the surrounding mountains</span>
+                </div>
+            
+
+                <div class="rd-highlight-item">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Curated premium mini-bar selection</span>
+                </div>
+            
+
+                <div class="rd-highlight-item">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Luxurious bathroom with luxury toiletries</span>
+                </div>
+            
+                    </div>
+                </div>
+                
+                <div class="rd-section">
+                    <h2 class="rd-section-title">Room Amenities</h2>
+                    <div class="rd-amenities-grid">
+                        
+                <div class="rd-amenity-item">
+                    <span class="material-symbols-outlined">balcony</span>
+                    <span>Private Balcony</span>
+                </div>
+            
+
+                <div class="rd-amenity-item">
+                    <span class="material-symbols-outlined">king_bed</span>
+                    <span>Premium King Bed</span>
+                </div>
+            
+
+                <div class="rd-amenity-item">
+                    <span class="material-symbols-outlined">wine_bar</span>
+                    <span>Mini Bar</span>
+                </div>
+            
+
+                <div class="rd-amenity-item">
+                    <span class="material-symbols-outlined">spa</span>
+                    <span>Spa Bathrobes</span>
+                </div>
+            
+                    </div>
+                </div>
+                
+            </div>
+            
+            <aside class="rd-sidebar">
+                <div class="rd-booking-card">
+                    <div class="rd-price-box">
+                        <div class="rd-price-val">R2,100</div>
+                        <div class="rd-price-note">Per Night, Including Breakfast</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Expected Check In</label>
+                        <input type="date" id="roomCheckIn">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Check Out</label>
+                        <input type="date" id="roomCheckOut">
+                    </div>
+                    <button class="rd-btn-book" onclick="window.location.href='../index.html#checkInDate'">Reserve The Balcony Suite</button>
+                </div>
+            </aside>
+        </section>
+
+        <section class="rd-gallery">
+            <h2 class="rd-gallery-title">Step Inside</h2>
+            <div class="rd-gallery-grid">
+                
+                <div class="rd-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89404bb8a0e?auto=format&fit=crop&q=80&w=1000" alt="Gallery item" loading="lazy">
+                </div>
+            
+
+                <div class="rd-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=1000" alt="Gallery item" loading="lazy">
+                </div>
+            
+
+                <div class="rd-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=1000" alt="Gallery item" loading="lazy">
+                </div>
+            
+
+                <div class="rd-gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&q=80&w=1000" alt="Gallery item" loading="lazy">
+                </div>
+            
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-col" style="grid-column: span 1">
+                <div class="footer-logo">Top House B&amp;B</div>
+                <p class="footer-desc">A heritage sanctuary in Matatiele, Eastern Cape. Providing warmth and comfort since 1998.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 1998-2024 Top House B&amp;B. A Heritage Sanctuary in Matatiele.
+        </div>
+    </footer>
+</body>
+</html>
