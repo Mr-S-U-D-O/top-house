@@ -39,7 +39,20 @@
 .room-bento-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
 .room-bento-title { font-family: var(--font-headline); font-size: 1.5rem; color: var(--primary); margin: 0; }
 .room-bento-badge-1 { background-color: var(--secondary-container); color: var(--on-secondary-container); font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-.room-bento-badge-2 { background-color: var(--tertiary-fixed); color: var(--on-tertiary-fixed); font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.room-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: var(--secondary-container);
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--on-secondary-container);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
 .room-bento-desc { color: var(--on-surface-variant); margin-bottom: 1.5rem; line-height: 1.625; }
 .room-bento-amenities { 
   display: grid; 
@@ -61,7 +74,7 @@
   flex-shrink: 0;
 }
 .room-bento-amenity span:last-child {
-  white-space: nowrap;
+  /* white-space: nowrap; */ /* Removed to allow wrapping if text is too long */
   overflow: hidden;
   text-overflow: ellipsis;
 }
