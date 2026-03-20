@@ -1,0 +1,77 @@
+/* css/accommodation.css */
+/* Hero Section */
+.acc-hero { position: relative; width: 100%; overflow: hidden; margin-bottom: 6rem; padding-top: 9rem; }
+.acc-hero-content { max-width: 80rem; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+@media (min-width: 768px) { .acc-hero-content { grid-template-columns: repeat(12, 1fr); } }
+.acc-hero-text { z-index: 10; }
+@media (min-width: 768px) { .acc-hero-text { grid-column: span 6; } }
+.acc-hero-title { font-family: var(--font-headline); font-size: 3rem; color: var(--primary); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+@media (min-width: 768px) { .acc-hero-title { font-size: 4.5rem; } }
+.acc-hero-desc { color: var(--on-surface-variant); font-size: 1.125rem; max-width: 28rem; line-height: 1.625; margin-bottom: 2rem; }
+.acc-hero-features { display: flex; align-items: center; gap: 1rem; }
+.acc-feature-item { display: flex; align-items: center; gap: 0.5rem; color: var(--secondary); font-weight: 500; }
+.acc-feature-dot { width: 0.375rem; height: 0.375rem; border-radius: 50%; background-color: var(--outline-variant); }
+
+.acc-hero-image-wrap { position: relative; }
+@media (min-width: 768px) { .acc-hero-image-wrap { grid-column: span 6; } }
+.acc-hero-main-img { aspect-ratio: 4 / 5; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); transform: rotate(2deg); transition: transform 0.7s; }
+.acc-hero-main-img:hover { transform: rotate(0); }
+.acc-hero-main-img img { width: 100%; height: 100%; object-fit: cover; }
+.acc-hero-sub-img { position: absolute; bottom: -3rem; left: -3rem; display: none; width: 16rem; aspect-ratio: 1; border-radius: 0.75rem; overflow: hidden; border: 8px solid var(--background); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+@media (min-width: 1024px) { .acc-hero-sub-img { display: block; } }
+.acc-hero-sub-img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Rooms Bento */
+.acc-rooms-section { max-width: 80rem; margin: 0 auto 8rem; padding: 0 2rem; }
+.acc-rooms-header { margin-bottom: 3rem; }
+.acc-rooms-title { font-family: var(--font-headline); font-size: 1.875rem; color: var(--on-surface-variant); margin: 0 0 0.5rem; }
+.acc-rooms-line { height: 0.25rem; width: 5rem; background-color: var(--tertiary-container); border-radius: 9999px; }
+.acc-rooms-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+@media (min-width: 768px) { .acc-rooms-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.room-bento-card { background-color: var(--surface-container-low); border-radius: 0.75rem; overflow: hidden; transition: all 0.5s; }
+.room-bento-card:hover { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+.room-bento-img { aspect-ratio: 16 / 9; overflow: hidden; }
+.room-bento-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
+.room-bento-card:hover .room-bento-img img { transform: scale(1.05); }
+.room-bento-content { padding: 2rem; }
+.room-bento-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.room-bento-title { font-family: var(--font-headline); font-size: 1.5rem; color: var(--primary); margin: 0; }
+.room-bento-badge-1 { background-color: var(--secondary-container); color: var(--on-secondary-container); font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.room-bento-badge-2 { background-color: var(--tertiary-fixed); color: var(--on-tertiary-fixed); font-size: 0.75rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.room-bento-desc { color: var(--on-surface-variant); margin-bottom: 1.5rem; line-height: 1.625; }
+.room-bento-amenities { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+.room-bento-amenity { display: flex; align-items: center; gap: 0.5rem; color: var(--on-surface); font-size: 0.875rem; }
+.room-bento-icon { color: #047857; }
+.room-bento-btn { width: 100%; padding: 0.75rem; background-color: var(--surface-container-highest); color: var(--primary); font-weight: 600; border-radius: 0.375rem; transition: all 0.3s; text-align: center; display: block; border: none; font-family: inherit; cursor: pointer; }
+.room-bento-card:hover .room-bento-btn { background-color: var(--primary); color: var(--on-primary); }
+
+/* Amenities Section */
+.acc-amenities-section { background-color: var(--surface-container); padding: 6rem 0; margin-bottom: 6rem; }
+.acc-amenities-container { max-width: 80rem; margin: 0 auto; padding: 0 2rem; }
+.acc-amenities-header { text-align: center; margin-bottom: 4rem; }
+.acc-amenities-subtitle { color: var(--tertiary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.875rem; display: block; }
+.acc-amenities-title { font-family: var(--font-headline); font-size: 2.25rem; color: var(--primary); margin: 0.5rem 0 0; }
+.acc-amenities-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 768px) { .acc-amenities-grid { grid-template-columns: repeat(4, 1fr); } }
+.amenity-card { background-color: var(--surface-container-lowest); padding: 2rem; border-radius: 0.75rem; text-align: center; }
+.amenity-icon-box { width: 3rem; height: 3rem; background-color: var(--primary-fixed); display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 auto 1rem; }
+.amenity-icon { color: var(--primary); }
+.amenity-title { font-weight: 600; font-size: 1.125rem; margin: 0 0 1rem; }
+.amenity-desc { color: var(--on-surface-variant); font-size: 0.875rem; margin: 0; }
+
+/* Experience Section */
+.acc-experience-section { max-width: 80rem; margin: 0 auto 8rem; padding: 0 2rem; }
+.acc-experience-card { background-color: var(--primary); color: var(--on-primary); border-radius: 1.5rem; overflow: hidden; display: flex; flex-direction: column; }
+@media (min-width: 1024px) { .acc-experience-card { flex-direction: row; align-items: center; } }
+.acc-experience-content { padding: 3rem; }
+@media (min-width: 1024px) { .acc-experience-content { padding: 5rem; width: 50%; } }
+.acc-experience-title { font-family: var(--font-headline); font-size: 2.25rem; margin: 0 0 1.5rem; }
+.acc-experience-desc { color: var(--on-primary-container); font-size: 1.125rem; line-height: 1.625; margin: 0 0 2rem; }
+.acc-experience-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--tertiary-fixed-dim); font-weight: 500; transition: color 0.2s; }
+.acc-experience-link:hover { color: #fff; }
+.acc-experience-link:hover .acc-link-icon { transform: translateX(0.25rem); }
+.acc-link-icon { transition: transform 0.2s; }
+.acc-experience-img-wrap { height: 20rem; min-height: 400px; width: 100%; }
+@media (min-width: 1024px) { .acc-experience-img-wrap { width: 50%; height: 100%; } }
+.acc-experience-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
